@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+*.sqlite
+*.db
+*_private_keys.json
+agent1q*_data.json
