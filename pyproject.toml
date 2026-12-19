@@ -1,19 +1,17 @@
 [project]
 name = "never86-agentverse"
 version = "0.1.0"
-description = "Add your description here"
+description = "Never86'd Action Shift — 3 Cloud-Hosted Fetch.ai uAgents + Finch Shrinkflation Skill for AgentVerse Winterhack"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.14"
 dependencies = [
     "fastapi>=0.168.3",
     "httpx>=0.29.0",
+    "imageio-ffmpeg>=0.8.2",
+    "pillow>=13.0.0",
     "uagents>=0.24.2",
     "uvicorn>=0.58.0",
 ]
 
-[project.scripts]
-never86-agentverse = "never86_agentverse:main"
-
-[build-system]
-requires = ["uv_build>=0.13.9,<0.14.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
