@@ -35,8 +35,8 @@ agent = Agent(
     mailbox=True,
     publish_agent_details=True,
     description=(
-        "B2B & restaurant vendor invoice watchdog: catches hidden pack-size shrinkflation (case vs lb), "
-        ">5% unit price creep, and delivery shortages with SHA-256 receipts and ready supplier credit texts."
+        "Single-restaurant vendor invoice check: compares clearly marked prior/current unit costs and billed-versus-received "
+        "counts. Flags items for review and drafts a supplier question; no credit is presumed owed or sent."
     ),
     readme_path=str(_README) if _README.exists() else None,
 )
@@ -60,59 +60,99 @@ def format_invoice_audit_reply(prompt: str) -> str:
     )
 
     bullets: list[str] = []
-    credit_due = 0.0
+    potential_credit = 0.0
+    drift_over_gate = False
+    drift_pct: float | None = None
     sample_note = ""
 
-    if len(pairs) < 2 and not shortage:
+    if not pairs and not shortage:
         sample_note = (
-            "_(Showing sample Friday distributor invoice audit; paste e.g. "
-            "`Mozzarella last week $84 for 30 lb, today $92.40 for 28 lb; Pepperoni billed 3 received 2 @ $68` to audit yours!)_\n\n"
+            "_(Illustrative example only; these are not your invoice or recovered savings. "
+            "Paste two prices with comparable pack sizes and, for a shortage, billed/received counts.)_\n\n"
         )
-        u1, u2 = 84.0 / 30.0, 92.4 / 28.0
-        pct = ((u2 - u1) / u1) * 100.0
+        p1, w1, p2, w2 = 84.0, 30.0, 92.4, 28.0
+        c1, c2 = p1 / w1, p2 / w2
+        pct = ((c2 - c1) / c1) * 100.0
         bullets.append(
-            f"- **Pack Shrinkflation + Price Creep Caught:** `$84.00 / 30 lb` (**${u1:.2f}/lb**) -> "
-            f"`$92.40 / 28 lb` (**${u2:.2f}/lb**) = **+{pct:.1f}% true per-lb jump** (exceeds >5.0% contract gate; ~$2,708/yr at 6 cases/wk)."
+            f"- **Sample unit-cost check:** `$84.00 / 30 lb` (**${c1:.2f}/lb**) → "
+            f"`$92.40 / 28 lb` (**${c2:.2f}/lb**) = **{pct:+.2f}%**. "
+            "This example is above a 5% review threshold; confirm the same SKU, pack, and contract before acting."
         )
-        credit_due = 68.00
         bullets.append(
-            "- **Delivery Shortage Credit Owed:** Billed `3` cases vs. Received `2` cases @ `$68.00` -> **$68.00 immediate credit due**."
+            "- **Sample shortage math:** 3 billed − 2 received × `$68.00` per case = `$68.00` potential credit to verify."
         )
     else:
         if len(pairs) >= 2:
-            p1, w1, u1_lbl = float(pairs[0][0]), float(pairs[0][1] or 1.0), (pairs[0][2] or "unit").lower()
-            p2, w2, u2_lbl = float(pairs[1][0]), float(pairs[1][1] or w1), (pairs[1][2] or u1_lbl).lower()
-            c1, c2 = p1 / w1, p2 / w2
-            pct = ((c2 - c1) / c1) * 100.0 if c1 > 0 else 0.0
-            over_gate = pct > 5.0001
-            tag = "ALERT (>5.0% gate)" if over_gate else "WITHIN 5.0% GATE"
-            shrink = " (hidden pack-size shrink detected!)" if w2 < w1 else ""
+            p1 = float(pairs[0][0])
+            q1 = float(pairs[0][1] or 1.0)
+            u1 = (pairs[0][2] or "unit").lower()
+            p2 = float(pairs[1][0])
+            q2 = float(pairs[1][1] or q1)
+            u2 = (pairs[1][2] or u1).lower()
+            normalize = {"lbs": "lb", "pounds": "lb", "oz": "oz", "ounces": "oz", "cases": "case", "ct": "count"}
+            u1_key, u2_key = normalize.get(u1, u1), normalize.get(u2, u2)
+            has_previous_marker = bool(re.search(r"\b(last\s+week|previous|prior|before|old|from)\b", prompt, re.IGNORECASE))
+            has_current_marker = bool(re.search(r"\b(today|current|now|this\s+week|latest|new)\b", prompt, re.IGNORECASE))
+            if has_previous_marker and has_current_marker and u1_key == u2_key and q1 > 0 and q2 > 0 and p1 > 0:
+                c1, c2 = p1 / q1, p2 / q2
+                drift_pct = ((c2 - c1) / c1) * 100.0
+                drift_over_gate = drift_pct > 5.0 + 1e-9
+                tag = "review against contract (>5% threshold)" if drift_over_gate else "at or below 5% review threshold"
+                shrink = "; pack quantity decreased" if q2 < q1 else ""
+                bullets.append(
+                    f"- **Unit-cost comparison:** `${p1:.2f} / {q1:g} {u1_key}` (**${c1:.4f}/{u1_key}**) → "
+                    f"`${p2:.2f} / {q2:g} {u2_key}` (**${c2:.4f}/{u2_key}**) = **{drift_pct:+.2f}%**{shrink}; {tag}. "
+                    "Confirm this is the same SKU and compare with the agreed price."
+                )
+            else:
+                reason = "the two entries do not have comparable positive quantities and units" if u1_key != u2_key or q1 <= 0 or q2 <= 0 or p1 <= 0 else "the text does not clearly identify previous and current prices"
+                bullets.append(
+                    f"- **Unit-cost comparison not calculated:** {reason}. Send the same SKU’s previous and current price with matching units "
+                    "(for example, `last week $84 for 30 lb; today $92.40 for 28 lb`)."
+                )
+        elif not shortage:
             bullets.append(
-                f"- **Unit Cost Check{shrink}:** `${p1:.2f}/{w1:g} {u1_lbl}` (**${c1:.2f}/{u1_lbl}**) -> "
-                f"`${p2:.2f}/{w2:g} {u2_lbl}` (**${c2:.2f}/{u2_lbl}**) = **{pct:+.2f}%** [{tag}]"
+                "- **More invoice detail needed:** send both previous and current prices plus comparable pack quantities and units. "
+                "No price change or credit is assumed from the incomplete input."
             )
+
         if shortage:
             g = shortage.groups()
-            b_qty, r_qty, u_price = int(g[0] or g[3]), int(g[1] or g[4]), float(g[2] or g[5])
-            if b_qty > r_qty:
-                credit_due = round((b_qty - r_qty) * u_price, 2)
+            billed = int(g[0] or g[3])
+            received = int(g[1] or g[4])
+            unit_price = float(g[2] or g[5])
+            if billed > received and unit_price > 0:
+                potential_credit = round((billed - received) * unit_price, 2)
                 bullets.append(
-                    f"- **Delivery Shortage Credit Owed:** Billed `{b_qty}` vs. Received `{r_qty}` @ `${u_price:.2f}` -> **${credit_due:.2f} credit due today**."
+                    f"- **Potential shortage credit to verify:** {billed} billed − {received} received × "
+                    f"`${unit_price:.2f}` per billed unit = **${potential_credit:.2f}**. Match the invoice to the dock count before requesting it."
                 )
+            else:
+                bullets.append("- **No shortage amount calculated:** the counts do not show a positive shortfall at a positive unit price.")
 
-    rep_msg = (
-        f"\"Hey rep - on today's invoice (SHA-256 ref {raw_hash}), "
-        + (f"we need a ${credit_due:.2f} shortage credit memo and " if credit_due > 0 else "")
-        + "our per-unit price jumped past our 5% check. Can you confirm credit before 4:00 PM cutoff?\""
-    )
+    draft_parts = []
+    if potential_credit > 0:
+        draft_parts.append(f"please confirm the billed-versus-received difference and whether a ${potential_credit:.2f} credit applies")
+    if drift_pct is not None:
+        if drift_over_gate:
+            draft_parts.append(f"please confirm the {drift_pct:+.2f}% unit-cost change against our agreed price")
+        else:
+            draft_parts.append(f"please confirm the {drift_pct:+.2f}% unit-cost change for the same SKU and pack")
+    if draft_parts:
+        rep_msg = f"Hi — can you help verify this invoice? " + "; and ".join(draft_parts) + f" (reference {raw_hash})."
+        draft_block = f"\n\n**Draft for your review (verify the invoice and delivery count before sending):**\n> {rep_msg}"
+        next_move = "Receiving lead: match the invoice, purchase order, and dock count; request an adjustment only for a confirmed discrepancy."
+    else:
+        draft_block = ""
+        next_move = "Receiving lead: send the same SKU’s prior/current prices and pack sizes, or billed/received counts with unit price, to run a grounded check."
 
     return (
-        f"### Action Shift Vendor Invoice Creep & Shortage Auditor\n"
+        f"### Action Shift Vendor Invoice Check\n"
         f"{sample_note}"
         + "\n".join(bullets)
-        + f"\n\n**Ready-to-Send Supplier Text (Source SHA-256 `{raw_hash}`):**\n> {rep_msg}\n\n"
-        f"**ONE Next Move:** Receiving Lead before 4:00 PM cutoff — text rep the note above and log credit pending in Action Shift.\n"
-        f"Audit live invoices free: https://app.never86.app/try?utm_source=asi_one"
+        + f"{draft_block}\n\n**ONE Next Move:** {next_move}\n"
+        f"Potential credits are estimates to verify; no credit is confirmed or sent.\n"
+        f"Audit an invoice: https://app.never86.app/try?utm_source=asi_one"
     )
 
 

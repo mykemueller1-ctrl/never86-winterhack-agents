@@ -39,6 +39,7 @@ def main() -> None:
     # 2. Verify replies & domain invariants
     r1 = format_plate_cost_reply("Burger: bun $0.55, 6oz beef $2.10, cheddar $0.38, menu price $13")
     assert "6oz beef" in r1 and "app.never86.app/try/recipe" in r1 and "never86.dev" not in r1
+    assert "assumed 3%" in r1 and "No menu price is changed" in r1
 
     # Exact 5.00% ($19.20 -> $20.16) must NOT trigger >5% gate!
     exact_5 = audit_vendor_invoice("Cheese last week $19.20 for 1 case, today $20.16 for 1 case")
@@ -49,9 +50,15 @@ def main() -> None:
         "Mozzarella last week $84 for 30 lb, today $92.40 for 28 lb; Pepperoni billed 3 delivered 2 @ $68"
     )
     assert "+17.86%" in r2 and "$68.00" in r2 and "never86.dev" not in r2
+    assert "Potential shortage credit to verify" in r2 and "no credit is confirmed" in r2
+    assert "credit owed" not in r2.lower() and "credit due today" not in r2.lower()
+    incomplete = format_invoice_audit_reply("Cheese $84 and $92")
+    assert "comparison not calculated" in incomplete and "no credit is confirmed" in incomplete
 
     r3 = format_shift_coach_reply("sales $4200, wages $1340 in Fort Dodge")
     assert "Loaded Payroll" in r3 and "never86.dev" not in r3
+    missing_shift = format_shift_coach_reply("How should I staff the dinner shift?")
+    assert "actual" in missing_shift and "$4,200.00" not in missing_shift and "Modeled Loaded Payroll" not in missing_shift
 
     # 3. Verify Finch CLI skill
     cli_out = subprocess.check_output(

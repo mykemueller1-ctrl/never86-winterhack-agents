@@ -34,8 +34,8 @@ agent = Agent(
     mailbox=True,
     publish_agent_details=True,
     description=(
-        "Restaurant & food recipe costing agent: turns dish ingredients into exact plate cost, "
-        "#1 cost driver, 28%/30% target menu prices, SHA-256 receipt, and one kitchen pre-shift action."
+        "Single-recipe cost check for independent restaurants: totals supplied ingredient costs, shows an assumed "
+        "3% prep/waste allowance separately, and models 28%/30% menu-price targets. No POS changes."
     ),
     readme_path=str(_README) if _README.exists() else None,
 )
@@ -80,7 +80,7 @@ def format_plate_cost_reply(prompt: str) -> str:
             ("1 oz Hot honey + pecorino finish", 0.48),
         ]
         current_menu = current_menu or 17.00
-        sample_note = "_(No dollar ingredient lines detected — showing live Community Tap sample recipe; send `Dish: item $1.20, item $0.85, menu price $16` to cost yours!)_\n\n"
+        sample_note = "_(Illustrative Community Tap sample only — these are not your recipe costs. Send `Dish: item $1.20, item $0.85, menu price $16` to cost your inputs.)_\n\n"
 
     raw_cost = round(sum(c for _, c in items), 2)
     waste_buf = round(raw_cost * 0.03, 2)
@@ -98,16 +98,15 @@ def format_plate_cost_reply(prompt: str) -> str:
         menu_line = f"- Current Menu Price: **${current_menu:.2f}** -> **{fc_pct}% food cost** ({status})\n"
 
     return (
-        f"### Action Shift Plate & Recipe Coster — `{dish_name}`\n"
+        f"### Action Shift Recipe Cost Check — `{dish_name}`\n"
         f"{sample_note}"
         f"{lines}\n\n"
-        f"**Plate Economics (Source Receipt `{raw_hash}`)**\n"
-        f"- Raw Ingredient Sum: **${raw_cost:.2f}** (+3% kitchen waste buffer **${waste_buf:.2f}** = **${loaded_cost:.2f} loaded plate cost**)\n"
-        f"- #1 Cost Driver: **{top_name}** (**${top_cost:.2f}**, {top_share}% of dish)\n"
+        f"**Estimated Plate Cost (Source Receipt `{raw_hash}`)**\n"
+        f"- Priced lines supplied: **${raw_cost:.2f}** (+ assumed 3% prep/waste allowance **${waste_buf:.2f}** = **${loaded_cost:.2f} estimate**)\n"
+        f"- Largest priced line: **{top_name}** (**${top_cost:.2f}**, {top_share}% of the priced-line total)\n"
         f"{menu_line}"
-        f"- Target Menu Pricing: **${p30:.2f}** (30% food cost) | **${p28:.2f}** (28% food cost)\n\n"
-        f"**ONE Next Move:** Kitchen Lead before 4:00 PM pre-shift — put a weighed scoop/scale check on **{top_name}** "
-        f"and price at **${p30:.2f}+** to protect holiday rush margin.\n"
+        f"- Modeled menu-price targets: **${p30:.2f}** (30% food-cost target) | **${p28:.2f}** (28% target). These exclude labor, fees, and taxes.\n\n"
+        f"**ONE Next Move:** Kitchen lead: weigh the portion for **{top_name}**, confirm the recipe yield and waste allowance, then review the modeled price with the owner. No menu price is changed.\n"
         f"Try interactive recipe cards free: https://app.never86.app/try/recipe?utm_source=asi_one"
     )
 

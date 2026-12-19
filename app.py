@@ -105,7 +105,8 @@ def list_agents() -> dict:
 def run_shift_brief(req: RunAllRequest) -> dict:
     plate = parse_and_cost_plate(req.dish_prompt)
     invoice = audit_vendor_invoice(req.invoice_prompt)
-    live_wx = fetch_live_metar(req.airport_icao.strip().upper() or "KSFO")
+    live_wx, _ = fetch_live_metar(req.airport_icao.strip().upper() or "KSFO")
+    live_wx = live_wx or "No live weather observation was available for this airport."
     shift = coach_holiday_shift(
         req.shift_prompt,
         weather_summary=live_wx,

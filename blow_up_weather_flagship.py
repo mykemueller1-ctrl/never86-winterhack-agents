@@ -130,7 +130,7 @@ def resolve_location(prompt: str):
             except Exception:
                 pass
 
-    return CITY_DIRECTORY["san francisco"]
+    return (None, None, None, None)
 
 
 def fetch_weather_intel(city_label: str, icao: str | None, lat: float | None, lon: float | None):
@@ -153,7 +153,7 @@ def fetch_weather_intel(city_label: str, icao: str | None, lat: float | None, lo
                     row = data[0]
                     tc = row.get("temp")
                     wind_kt = int(row.get("wspd") or 0)
-                    wx = row.get("wxString") or row.get("fltCat") or "Clear"
+                    wx = row.get("wxString") or row.get("fltCat") or "Conditions not reported"
                     raw_ob = row.get("rawOb", "")
                     if isinstance(tc, (int, float)):
                         temp_f = round((tc * 9 / 5) + 32, 1)
@@ -200,7 +200,7 @@ def fetch_weather_intel(city_label: str, icao: str | None, lat: float | None, lo
             pass
 
     if not metar_line:
-        metar_line = f"{icao or city_label} Weather Signal: Cool evening rush, light wind"
+        metar_line = "Live weather unavailable: no verified observation or forecast was returned."
     return metar_line, rush_forecast, bad_wx, temp_f
 
 
@@ -210,8 +210,6 @@ def build_shift_reply(prompt: str) -> str:
     metar_line, rush_forecast, bad_wx, temp_f = fetch_weather_intel(city_label, icao, lat, lon)
 
     lower = prompt.lower()
-    if any(w in lower for w in ["snow", "blizzard", "storm", "pouring", "rain", "freezing", "ice"]):
-        bad_wx = True
 
     sales_m = re.search(
         r"sales?\\s*(?:of|at|around|pace)?\\s*[:=]?\\s*\\$\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)"
@@ -242,53 +240,62 @@ def build_shift_reply(prompt: str) -> str:
         shift_hrs = float(hrs_m.group(1)) if hrs_m else 6.0
         derived_staff_wages = round(headcount * hr_rate * shift_hrs, 2)
 
-    epistemic_note = ""
-    if not sales_str or (not labor_str and derived_staff_wages is None):
-        epistemic_note = (
-            "_(Missing sales or wage inputs are never faked as zero - showing modeled rush baseline alongside your live weather; "
-            "send `sales 3800, wages 1260 in Austin` to run your exact shift numbers!)_\\n\\n"
+    missing = []
+    if not sales_str:
+        missing.append("net sales")
+    if not labor_str and derived_staff_wages is None:
+        missing.append("POS punch wages")
+    if not city_label:
+        missing.append("city or airport")
+    if missing:
+        return (
+            "### Action Shift Weather & Shift Coach\\n"
+            f"I need actual {', '.join(missing)} before I calculate the labor ratio or give a shift check. "
+            "Send `sales $4,200, POS punch wages $1,340 in Chicago`. Missing inputs stay missing."
         )
-    sales = float(sales_str.replace(",", "")) if sales_str else 4200.00
-    punch_wages = float(labor_str.replace(",", "")) if labor_str else (derived_staff_wages if derived_staff_wages is not None else 1340.00)
+
+    sales = float(sales_str.replace(",", ""))
+    punch_wages = float(labor_str.replace(",", "")) if labor_str else float(derived_staff_wages)
+    if sales <= 0 or punch_wages < 0:
+        return "### Action Shift Weather & Shift Coach\\nEnter positive net sales and non-negative POS punch wages; no ratios were calculated."
     loaded_payroll = round(punch_wages * 1.14, 2)
     punch_pct = round((punch_wages / sales) * 100, 1) if sales > 0 else 0.0
     loaded_pct = round((loaded_payroll / sales) * 100, 1) if sales > 0 else 0.0
     excess = max(0.0, round(loaded_payroll - (sales * 0.30), 2))
 
     channel_shift = (
-        "Dine-in walk-ins typically dip 12-20% while 3rd-party delivery/carryout spikes +18-25% in adverse weather."
+        "Adverse conditions appear in the latest weather data; verify actual tickets, reservations, and delivery orders before changing coverage."
         if bad_wx
-        else "Clear walk-in conditions - expect steady patio/dine-in traffic through peak dinner hour."
+        else "No adverse signal was found in the available weather data; use actual tickets and reservations to judge demand."
     )
 
     if bad_wx:
-        est_save = max(48.0, round(excess * 0.5, 2))
         move = (
-            f"Closing MOD by 7:15 PM - weather shift at {city_label}: reassign 1 FOH floor server to takeout/delivery expo bagging "
-            f"and phase out 1 dining-room closer 60 min early (protects <25-min ticket times; ~${est_save:.2f} modeled labor buffer)."
+            f"Shift lead: verify current tickets, reservations, the weather alert, and role coverage at {city_label}. "
+            "A manager should decide any reassignment only after checking demand and safe coverage; no savings are estimated."
         )
     elif excess > 35:
         move = (
-            f"Floor Lead by 7:30 PM - estimated loaded payroll is {loaded_pct}% vs 30% target (+${excess:.2f} modeled variance): "
-            f"phase out 1 non-closing support shift 90 min early after side-work check."
+            f"Shift lead: the modeled payroll ratio is {loaded_pct}% against an illustrative 30% reference. "
+            "Check covers, live tickets, actual schedule, and your approved target with the manager before changing coverage."
         )
     else:
         move = (
-            f"Closing Lead at 8:00 PM - loaded labor is healthy at {loaded_pct}%: keep full make-line staffed for rush "
-            f"and run a 2-minute high-cost cheese & protein count at close."
+            f"Shift lead: keep planned coverage under review and track ticket times and remaining covers. "
+            f"The modeled ratio is {loaded_pct}% against an illustrative 30% reference, not a verified store target."
         )
 
-    forecast_bullet = f"- **Rush Demand Signal:** `{rush_forecast}` - {channel_shift}\\n" if rush_forecast else f"- **Rush Demand Signal:** {channel_shift}\\n"
+    forecast_bullet = f"- **Short-range forecast:** `{rush_forecast}` - {channel_shift}\\n" if rush_forecast else f"- **Demand context:** {channel_shift}\\n"
     loc_tag = f"{city_label} ({icao})" if icao else city_label
 
     return (
         f"### Action Shift Weather & Labor Coach - `{loc_tag}`\\n"
-        f"{epistemic_note}"
         f"- **Live Weather (`NOAA METAR` / `@dbakhru` spec):** `{metar_line}`\\n"
         f"{forecast_bullet}"
         f"- **Sales Pace:** **${sales:,.2f}**\\n"
         f"- **POS Clock-In Punch Wages:** **${punch_wages:,.2f}** ({punch_pct}% raw POS labor)\\n"
-        f"- **Est. Loaded Payroll (+14% FICA/WC):** **${loaded_payroll:,.2f}** (**{loaded_pct}%** vs 30.0% target - {'OVER 30% TARGET' if loaded_pct > 30.0 else 'ON/UNDER 30% TARGET'})\\n"
+        f"- **Modeled Loaded Payroll (+14% allowance):** **${loaded_payroll:,.2f}** (**{loaded_pct}%** vs illustrative 30% reference - {'ABOVE' if loaded_pct > 30.0 else 'AT/BELOW'})\\n"
+        f"- The 14% allowance and 30% reference are planning assumptions, not verified restaurant settings.\\n"
         f"- **Source SHA-256:** `{raw_hash}`\\n\\n"
         f"**ONE Next Move:** {move}\\n"
         f"Run your live restaurant shift free: https://app.never86.app/try?utm_source=asi_one"
