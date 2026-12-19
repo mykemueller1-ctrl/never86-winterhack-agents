@@ -6,7 +6,7 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 **Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
-**2-Minute Real-Voice Founder & Multi-Agent Demo Video:** [Watch `Never86-Winterhack-Demo.mp4` (v1.0.0 Release)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v1.0.0/Never86-Winterhack-Demo.mp4)  
+**2-Minute Real-Voice Director's Cut Demo Video (Green Peppers + Canliner Audit + Trash Bags + Founder Pitch):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4` (v2.0.0 Release)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
 **Founder:** Myke Mueller — 3rd-generation working restaurant operator (*Community Tap & Pizza*, Fort Dodge, Iowa)
 
 ---
