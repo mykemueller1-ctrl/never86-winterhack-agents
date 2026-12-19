@@ -132,6 +132,30 @@ def run_shift_brief(req: RunAllRequest) -> dict:
     }
 
 
+@app.get("/submit-helper", response_class=HTMLResponse)
+def submit_helper() -> str:
+    return """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>1-Click Winterhack Final Submit Helper</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#F6F2EA;color:#1A2420;max-width:900px;margin:20px auto;padding:0 18px}
+.box{background:#fff;border:1px solid #DFD8CA;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.lbl{font-weight:800;color:#113B2B;font-size:13px;margin-bottom:4px}
+.val{font-family:monospace;font-size:12.5px;background:#F0ECE3;padding:7px;border-radius:6px;word-break:break-all}
+button{background:#B95D10;color:#fff;border:0;border-radius:6px;padding:6px 12px;font-weight:700;cursor:pointer;margin-top:6px}
+a.big{display:inline-block;background:#113B2B;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:800;margin-right:10px;margin-bottom:12px}
+</style></head><body>
+<h2 style="color:#113B2B;margin-bottom:8px">Winterhack Final Submit Card (Cutoff: 8:00 PM Central)</h2>
+<a class="big" href="https://hackathons.crewbasecollective.com/h/14/submit" target="_blank">1. Open /h/14/submit &rarr;</a>
+<a class="big" style="background:#B95D10" href="https://hackathons.crewbasecollective.com/marketplace" target="_blank">2. Approve Buyers on Marketplace &rarr;</a>
+<div class="box"><div class="lbl">Project name</div><div class="val" id="f1">Never86'd Action Shift — Holiday Rush Kitchen Profit Agents</div><button onclick="navigator.clipboard.writeText(document.getElementById('f1').textContent)">Copy</button></div>
+<div class="box"><div class="lbl">Short description (includes all 3 Fetch.ai uAgent addresses)</div><div class="val" id="f2">3 24/7 Cloud-Hosted Fetch.ai uAgents + reusable Shrinkflation Skill built by a 3rd-gen restaurant owner (app.never86.app/try): @action-shift-plate-coster (agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw), @action-shift-invoice-auditor (agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2), and @action-shift-weather-coach (agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9) calling @dbakhru's Weather & Runware agents via @tasos's A2A Call Adapter + @jyeh2's Audition Elf.</div><button onclick="navigator.clipboard.writeText(document.getElementById('f2').textContent)">Copy</button></div>
+<div class="box"><div class="lbl">Demo video link (2m12s 1080p Real-Voice Split-Screen MP4)</div><div class="val" id="f3">https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v1.0.0/Never86-Winterhack-Demo.mp4</div><button onclick="navigator.clipboard.writeText(document.getElementById('f3').textContent)">Copy</button></div>
+<div class="box"><div class="lbl">Git repository link</div><div class="val" id="f4">https://github.com/mykemueller1-ctrl/never86-winterhack-agents</div><button onclick="navigator.clipboard.writeText(document.getElementById('f4').textContent)">Copy</button></div>
+<div class="box"><div class="lbl">Live app URL</div><div class="val" id="f5">https://app.never86.app/try</div><button onclick="navigator.clipboard.writeText(document.getElementById('f5').textContent)">Copy</button></div>
+<div class="box"><div class="lbl">Track &amp; Sponsors</div><div class="val">Track: Build a Startup  |  Sponsors: Fetch AI, Runware, Finch  |  Check all 4 Bought items (@dbakhru x2, @tasos, @jyeh2) + all 4 of our Action Shift listings</div></div>
+</body></html>"""
+
+
 @app.get("/", response_class=HTMLResponse)
 def home() -> str:
     return f"""<!DOCTYPE html>
