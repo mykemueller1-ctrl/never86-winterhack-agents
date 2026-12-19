@@ -98,9 +98,9 @@
   <main class="wrap">
     <div class="banner-impact">
       <div>
-        <div style="font-size:11.5px;font-weight:800;color:var(--emerald);text-transform:uppercase">Verified Multi-Agent Dollar Recovery Tonight</div>
-        <div id="totalUsd" class="big-num">$188.42 Recovered Tonight</div>
-        <div style="font-size:12px;color:var(--muted)">Epistemic Guarantees: Missing data is never faked as $0 · POS punch wages != loaded payroll (+14%) · SHA-256 receipts</div>
+        <div style="font-size:11.5px;font-weight:800;color:var(--emerald);text-transform:uppercase">Modeled Multi-Agent Example Only (Est. Labor + Potential Credit)</div>
+        <div id="totalUsd" class="big-num">$188.42 Modeled Example</div>
+        <div style="font-size:12px;color:var(--muted)">Not verified cash savings: $68.00 is a potential shortage credit to request · Labor portion is estimated (+14% load) · SHA-256 receipts</div>
       </div>
       <div id="supplierDraft" style="max-width:560px;font-size:12.5px;background:#fff;padding:10px 12px;border-radius:8px;border:1px solid var(--border)"></div>
     </div>
@@ -166,7 +166,7 @@
     <section style="margin-top:20px">
       <h3 style="color:var(--emerald);margin-bottom:4px">4 Acquired Crewbase Marketplace Partner Creations Wired Together</h3>
       <div class="partner-grid">
-        <div class="p-card"><strong>@dbakhru</strong> · <em>Current Weather Data (NOAA METAR) &amp; Runware Agent Avatar Maker</em><br/>Called live over Fetch.ai Chat Protocol (`agent1qtlvx3jd524m...`) by our Weather Shift Coach to rebalance dine-in vs. delivery staffing, plus generated all 3 custom 1024x1024 Runware agent icons.</div>
+        <div class="p-card"><strong>@dbakhru</strong> · <em>Current Weather Data (NOAA METAR) &amp; Runware Agent Avatar Maker</em><br/>Credited for earlier live A2A integration testing (`agent1qtlvx3jd524m...`); after our loop-safe `rev=3` guard, `@action-shift-weather-coach` fetches live NOAA METAR directly. Runware generated all 3 custom 1024px icons.</div>
         <div class="p-card"><strong>@tasos (AVemmos)</strong> · <em>Agentverse Call Adapter</em><br/>Non-deadlocking `ChatCaller` pattern embedded inside `Action Shift Weather Shift Coach` so cloud handlers can dispatch outbound `ChatMessage`s and receive replies cleanly.</div>
         <div class="p-card"><strong>@jyeh2</strong> · <em>Audition Elf Multi-Agent Benchmarker</em><br/>Used (`agent1qgm0l02d...`) during Market Rush to benchmark Crewbase marketplace agents side-by-side without wasting credits.</div>
         <div class="p-card"><strong>@sharanya36</strong> · <em>Agent Seller Audit Checklist</em><br/>Guided our ASI:One discovery upgrade (clean `@handles`, 1320x220 banners, README tags, and 9 one-click starter prompts).</div>
@@ -228,7 +228,7 @@
 
       document.getElementById("invOut").innerHTML = `
         <hr style="border:0;border-top:1px solid #eee;margin:9px 0"/>
-        <div style="font-size:12.5px"><strong>Immediate Shortage Credit:</strong> $${credit.toFixed(2)}</div>
+        <div style="font-size:12.5px"><strong>Potential Shortage Credit to Request:</strong> $${credit.toFixed(2)}</div>
         <div style="font-size:12.5px"><strong>True Per-Unit Drift:</strong> ${pctDrift > 0 ? "+" : ""}${pctDrift}% (${pctDrift > 5.0001 ? "OVER 5% GATE" : "WITHIN 5% GATE"})</div>
         <div class="move-box">Receiving Lead before 4:00 PM cutoff: text rep credit memo request for $${credit.toFixed(2)} (SHA-256 ${hash8}).</div>
       `;
@@ -246,13 +246,13 @@
 
       document.getElementById("shiftOut").innerHTML = `
         <hr style="border:0;border-top:1px solid #eee;margin:9px 0"/>
-        <div style="font-size:12.5px"><strong>A2A Weather (@dbakhru METAR):</strong> ${icao} airport feed active</div>
+        <div style="font-size:12.5px"><strong>Weather Signal (Direct NOAA METAR · @dbakhru tested):</strong> ${icao} feed active</div>
         <div style="font-size:12.5px"><strong>POS Punch vs Loaded (+14%):</strong> $${punch} (${punchPct}%) != $${loadedPay} (${loadedPct}%)</div>
         <div class="move-box">Floor Manager by 7:30 PM: rebalance 1 FOH floor server to takeout/delivery &amp; phase out 1 non-closer early (~$${laborSave.toFixed(2)} saved).</div>
       `;
 
       const totalTonight = (credit + laborSave).toFixed(2);
-      document.getElementById("totalUsd").textContent = "$" + totalTonight + " Recovered Tonight";
+      document.getElementById("totalUsd").textContent = "$" + totalTonight + " Modeled Example";
       document.getElementById("supplierDraft").innerHTML =
         `<strong>Ready Supplier Credit Text (SHA-256 ${hash8}):</strong><br/>"Hey rep - quick check on today's drop: we were billed vs delivered short for $${credit.toFixed(2)} in credit, and per-lb cost moved ${pctDrift > 0 ? "+" : ""}${pctDrift}% past our 5% gate. Please send credit memo before 4:00 PM cutoff."`;
     }
