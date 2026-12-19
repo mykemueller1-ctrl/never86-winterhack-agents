@@ -3,7 +3,7 @@
 ![tag:winterhack](https://img.shields.io/badge/winterhack-113B2B)
 
 ## Overview
-**Action Shift Invoice Auditor** (`@action-shift-invoice-auditor`) is a deterministic B2B and restaurant vendor invoice auditing AI agent built by 3rd-generation restaurant operator Myke Mueller (**Never86'd Action Shift** — [Live App](https://app.never86.app/try) · [2-Min YouTube Demo](https://youtu.be/gLuKjkwtVaU) · [GitHub Repo](https://github.com/mykemueller1-ctrl/never86-winterhack-agents)). Built for restaurant owners, receiving managers, catering kitchens, and retail buyers, it catches hidden pack-size shrinkflation (when a distributor shrinks a `30 lb` case to `28 lb` while raising case price), enforces a strict `> 5.0%` per-unit price-creep gate, and computes potential shorted-delivery credits to request before the distributor's 4:00 PM credit cutoff.
+**Action Shift Invoice Auditor** (`@action-shift-invoice-auditor`) is a deterministic B2B and restaurant vendor invoice auditing AI agent built by 3rd-generation restaurant operator Myke Mueller (**Never86'd Action Shift** — [Live App](https://app.never86.app/try) · [2-Min YouTube Demo](https://youtu.be/6C8b1TOQSxQ) · [GitHub Repo](https://github.com/mykemueller1-ctrl/never86-winterhack-agents)). Built for restaurant owners, receiving managers, catering kitchens, and retail buyers, it catches hidden pack-size shrinkflation (when a distributor shrinks a `30 lb` case to `28 lb` while raising case price), enforces a strict `> 5.0%` per-unit price-creep gate, and computes potential shorted-delivery credits to request before the distributor's 4:00 PM credit cutoff.
 
 ## Expected Inputs (AgentChatProtocol v0.3.0)
 Send any plain-English receiving line or distributor comparison over ASI:One or Agentverse Chat containing:
