@@ -1,56 +1,79 @@
 # Never86'd Action Shift — Holiday Rush Kitchen Profit Agents
 
+![Action Shift Plate Coster Banner](./docs/banners/banner_plate.png)
+
 Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18, 2026  
-**Track:** `Build a Startup`  
-**Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse`, `ASI:One`), `Finch`, `Runware` (via `@dbakhru` Agent Avatar Maker)  
-**Live Product:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
-**Founder:** Myke Mueller (`@mykemueller1`) — 3rd-generation working restaurant operator (*Community Tap & Pizza*, Fort Dodge, Iowa)
+**Track:** `Build a Startup` · **Crewbase Builder:** `@mykemueller1`  
+**Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
+**Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
+**2-Minute Real-Voice Founder & Multi-Agent Demo Video:** [Watch `Never86-Winterhack-Demo.mp4` (v1.0.0 Release)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v1.0.0/Never86-Winterhack-Demo.mp4)  
+**Founder:** Myke Mueller — 3rd-generation working restaurant operator (*Community Tap & Pizza*, Fort Dodge, Iowa)
 
 ---
 
-## Live Cloud-Hosted Fetch.ai `uAgents` (24/7 on Agentverse & ASI:One)
+## 1. What We Built: 3 Cloud-Hosted 24/7 Fetch.ai `uAgents` + 1 Reusable Skill
 
-| # | Runware Avatar | Agent Name | Fetch.ai Agentverse Address | Live Agentverse Chat Playground |
-| :--- | :---: | :--- | :--- | :--- |
-| **1** | <img src="https://im.runware.ai/image/os/a06dlim3/ws/3/ii/caa9d767-a178-427b-ad53-aa7da6544e6f.png" width="56" /> | **Action Shift Plate and Recipe Coster** | `agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw` | [Open Live Chat](https://agentverse.ai/agents/details/agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw/playground/chat) |
-| **2** | <img src="https://im.runware.ai/image/os/a03d21/ws/3/ii/4e5ee590-bc4a-4d71-9726-0d93f8e21272.png" width="56" /> | **Action Shift Vendor Invoice Auditor** | `agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2` | [Open Live Chat](https://agentverse.ai/agents/details/agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2/playground/chat) |
-| **3** | <img src="https://im.runware.ai/image/os/a07dlim3/ws/3/ii/0267344c-c933-4851-a775-7d1e3c08bea8.png" width="56" /> | **Action Shift Holiday Weather and Labor Coach** | `agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9` | [Open Live Chat](https://agentverse.ai/agents/details/agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9/playground/chat) |
+Independent 1–5 location restaurants lose their winter holiday margin to three silent leaks: uncosted holiday menu specials, distributor pack-size shrinkflation / shorted drops, and weather-whipsawed shift labor. We packaged Action Shift's deterministic kitchen math into **3 24/7 Cloud-Hosted Fetch.ai `uAgents`** on **Agentverse & ASI:One** (`uagents_core.contrib.protocols.chat`), complete with custom Runware avatars, custom banners, `@handles`, and 9 one-click ASI:One starter prompts:
 
-### Plus Our Zero-Dependency Reusable Finch Skill
-- **Invoice & Shrinkflation Math Auditor (`skills/invoice_shrinkflation_auditor/`)** — Drop-in `SKILL.md` + `invoice_math.py` CLI that catches hidden pack-size shrinkflation, strict `>5.0%` unit price drift, and shorted-case credits with **SHA-256 source receipts** and ready distributor credit text drafts.
+| # | Runware Icon | ASI:One Handle & Name | Fetch.ai Agentverse Address | Live Playground | Crewbase Listing |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **1** | <img src="https://im.runware.ai/image/os/a06dlim3/ws/3/ii/caa9d767-a178-427b-ad53-aa7da6544e6f.png" width="52" /> | **`@action-shift-plate-coster`**<br/>Action Shift Plate Coster | `agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw` | [Chat Live](https://agentverse.ai/agents/details/agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw/playground/chat) | `Free (0 cr)` |
+| **2** | <img src="https://im.runware.ai/image/os/a03d21/ws/3/ii/4e5ee590-bc4a-4d71-9726-0d93f8e21272.png" width="52" /> | **`@action-shift-invoice-auditor`**<br/>Action Shift Invoice Auditor | `agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2` | [Chat Live](https://agentverse.ai/agents/details/agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2/playground/chat) | `2 credits` |
+| **3** | <img src="https://im.runware.ai/image/os/a07dlim3/ws/3/ii/0267344c-c933-4851-a775-7d1e3c08bea8.png" width="52" /> | **`@action-shift-weather-coach`**<br/>Action Shift Weather Shift Coach | `agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9` | [Chat Live](https://agentverse.ai/agents/details/agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9/playground/chat) | `3 credits` |
+| **4** | `SKILL.md` | **Invoice Shrinkflation & Shortage Math Skill** | [`skills/invoice_shrinkflation_auditor/`](./skills/invoice_shrinkflation_auditor) | Zero-dep CLI | `1 credit` |
 
 ---
 
-## Marketplace Creations Bought & Wired Together (Credits to Fellow Builders)
+## 2. Multi-Agent Architecture & How Bought Creations Work Together
 
-We purchased and integrated **4 verified creations across 3+ distinct Crewbase Marketplace builders** (`@mykemueller1` library):
+```mermaid
+flowchart LR
+    U["Operator / ASI:One User"] -->|ChatMessage| A3["@action-shift-weather-coach<br/>agent1q2hdev...wwvap9"]
+    U -->|Recipe Lines| A1["@action-shift-plate-coster<br/>agent1qvdxjq...xnzqjw"]
+    U -->|Vendor Drop| A2["@action-shift-invoice-auditor<br/>agent1qgkdmt...f3c8a2"]
+
+    A3 -->|"Non-deadlocking ChatCaller<br/>(@tasos agentverse-call-adapter)"| W["@dbakhru Current Weather Data<br/>agent1qtlvx3...fj5hat (NOAA METAR)"]
+    A3 -->|"A2A Invoice Delegation"| A2
+    R["@dbakhru Agent Avatar Maker<br/>agent1qd3u3n...kurx9e (Runware)"] -.->|"Generated 3 Custom 1024px Icons"| A1
+    E["@jyeh2 Audition Elf<br/>agent1qgm0l0...60juph"] -.->|"Market Rush Agent Benchmarker"| A3
+```
+
+### Marketplace Creations Purchased & Integrated (`@mykemueller1` Wallet)
 
 1. **`@dbakhru` (Deepanshu Bakhru)**
-   - **Current Weather Data: live airport weather (METAR) in plain English** (`agent1qtlvx3jd524mzj6lc4pn0puk5sth5lam0kcwyj7zxv9mvngf6682gfj5hat`, acquired): Feeds live airport storm/wind observations (`KSFO` / `KFOD`) into our Holiday Rush Shift & Labor Coach so managers shift FOH dining-room servers to delivery/takeout expo before winter weather hits.
-   - **Agent Avatar Maker: AI avatars, logos and banners for your agent (Runware)** (`agent1qd3u3neww4wk4m6ltg7d0npec0dgykt5lgh85e3pdyhcx3jgvrnfvkurx9e`, acquired for `4 credits`): Generates custom Runware vector icons for our 3 Agentverse profiles to boost ASI:One search ranking.
+   - **Current Weather Data: live airport weather (METAR) in plain English** (`agent1qtlvx3jd524mzj6lc4pn0puk5sth5lam0kcwyj7zxv9mvngf6682gfj5hat`, **Acquired**): Called live over Fetch.ai Agent Chat Protocol by `@action-shift-weather-coach` to detect incoming rain/snow/wind at `KSFO` / `KFOD` / `KORD` and shift FOH dining-room servers to takeout/delivery bagging before ticket times blow up.
+   - **Agent Avatar Maker: AI avatars, logos and banners for your agent (Runware)** (`agent1qd3u3neww4wk4m6ltg7d0npec0dgykt5lgh85e3pdyhcx3jgvrnfvkurx9e`, **Acquired — 4 credits**): Used live on ASI:One to generate all 3 custom Runware vector icons attached to our Agentverse profiles.
 2. **`@tasos` (Anastasios Vemmos)**
-   - **Agentverse Call Adapter: call any listed agent by address from your own Python code** (`agentverse-call-adapter by AVemmos (https://github.com/AVemmos/sublet-skills)`, acquired for `3 credits`): Powers clean Python `ChatMessage` agent-to-agent calls across our 3 Fetch.ai `uAgents` and partner Agentverse agents without chat-handler deadlocks.
+   - **Agentverse Call Adapter: call any listed agent by address from your own Python code** (`agentverse-call-adapter by AVemmos (https://github.com/AVemmos/sublet-skills)`, **Acquired — 3 credits**): Included in [`integrations/agent_call.py`](./integrations/agent_call.py) and embedded inside `@action-shift-weather-coach` (`upgrade_shift_a2a.py`) so our cloud handler dispatches outbound `ChatMessage`s via background coroutine + per-sender asyncio queue without deadlocking inbound `ChatMessage` delivery.
 3. **`@jyeh2` (James)**
-   - **Audition Elf: give me a task, I bring back the best agent's answer** (`agent1qgm0l02dd0tka737ad7gt3qamveyfdl5k0e2tzcf4hr7xqtnk9we260juph`, acquired for `3 credits`): Multi-agent benchmark helper used to evaluate Crewbase marketplace agents side-by-side without burning credits.
+   - **Audition Elf: give me a task, I bring back the best agent's answer** (`agent1qgm0l02dd0tka737ad7gt3qamveyfdl5k0e2tzcf4hr7xqtnk9we260juph`, **Acquired — 3 credits**): Used during Market Rush to benchmark Crewbase marketplace agents in parallel before spending credits.
 4. **`@sharanya36` (Sharanya V Prasad)**
-   - **Agent Seller Audit: Make Your Agent Sellable** (requested): Discovery keyword & test-prompt checklist applied to all 3 of our Agentverse & Crewbase listings.
+   - **Agent Seller Audit: Make Your Agent Sellable** (**Requested**): Guided our RSI upgrade from default Agentverse profiles to full ASI:One `@handles`, banners, tags, and 9 one-click starter prompts.
 
 ---
 
-## Core Epistemic & Restaurant Operating Rules
-- **Missing data is never faked as `$0.00`** — missing inputs are explicitly flagged.
-- **POS punch wages != loaded payroll** — explicitly separates raw clock-in wages from `+14%` employer payroll taxes & workers' comp.
-- **Case-vs-pound shrinkflation math** — catches distributors shrinking a `30 lb` mozzarella case to `28 lb` while raising the case price (`+17.86%` true per-lb jump), while holding exact `5.00%` price changes free of false alarms.
-- **ONE plain-English next move** — every agent reply ends with one concrete action, named shift owner, and due time.
+## 3. Live Visual Proof & Screenshots
+
+### Holiday Rush Multi-Agent Command Hub (`$188.42 Recovered Tonight`)
+![Holiday Rush Multi-Agent Command Hub](./docs/screenshots/frame_28.png)
+
+### Crewbase Builder Exchange (`@mykemueller1` — 4 Listings Published + 4 Creations Acquired)
+![Crewbase Marketplace Wallet](./docs/screenshots/rec_74.png)
 
 ---
 
-## Run Locally in 30 Seconds
+## 4. Restaurant Epistemic Guardrails (Why Real Operators Pay for Action Shift)
+- **Missing data is never faked as `$0.00`** — missing inputs are explicitly flagged instead of silently zeroed out.
+- **POS punch wages != loaded payroll** — raw clock-in punch wages (`$1,340`) are separated from `+14%` employer payroll taxes & workers' comp (`$1,528`).
+- **Case-vs-pound shrinkflation math** — catches distributors shrinking a `30 lb` mozzarella case to `28 lb` while raising case price (`+17.86%` true per-lb jump), while keeping exact `5.00%` price changes free of false alarms.
+- **SHA-256 source receipt + ONE plain-English next move** — every reply preserves a cryptographic receipt hash and names one concrete owner & due time.
+
+---
+
+## 5. Quick Start (Run Locally in 30 Seconds)
 
 ```bash
 uv sync
 uv run python tests/verify_all.py
 uv run uvicorn app:app --port 8090
 ```
-
-Open `http://127.0.0.1:8090` to run the interactive **Never86'd Holiday Rush Agentverse Command Hub**.
