@@ -107,14 +107,17 @@
 
     <div class="btn-bar">
       <button onclick="runAudit()">Run Multi-Agent Holiday Shift Audit</button>
-      <a class="cta-link" href="https://app.never86.app/try/recipe" target="_blank">Try Live Production Recipe Cards &rarr;</a>
-      <a class="cta-link" style="background:#1B5640" href="https://github.com/mykemueller1-ctrl/never86-winterhack-agents" target="_blank">GitHub Repo &amp; Source &rarr;</a>
+      <button style="background:#1B5640" onclick="loadPreset('pizza')">Preset 1: Hot Honey Pizza Rush</button>
+      <button style="background:#1B5640" onclick="loadPreset('brisket')">Preset 2: Smoked Brisket Yield + Canliner 23700</button>
+      <button style="background:#1B5640" onclick="loadPreset('storm')">Preset 3: Fort Dodge Winter Storm (KFOD)</button>
+      <a class="cta-link" href="https://app.never86.app/try/recipe" target="_blank">Try 140 Live Recipe Cards &rarr;</a>
+      <a class="cta-link" style="background:#113B2B" href="https://github.com/mykemueller1-ctrl/never86-winterhack-agents" target="_blank">GitHub Repo &amp; 3 Skills &rarr;</a>
     </div>
 
     <div class="grid-3">
       <div class="card">
         <div class="card-head">
-          <img src="./avatars/avatar_1.png" alt="Plate Coster Avatar" />
+          <img src="https://raw.githubusercontent.com/mykemueller1-ctrl/never86-winterhack-agents/main/docs/avatars/avatar_1.png" alt="Plate Coster Avatar" />
           <div>
             <h3>1. Action Shift Plate Coster</h3>
             <div class="handle">@action-shift-plate-coster · Free (0 cr)</div>
@@ -128,7 +131,7 @@
 
       <div class="card">
         <div class="card-head">
-          <img src="./avatars/avatar_2.png" alt="Invoice Auditor Avatar" />
+          <img src="https://raw.githubusercontent.com/mykemueller1-ctrl/never86-winterhack-agents/main/docs/avatars/avatar_2.png" alt="Invoice Auditor Avatar" />
           <div>
             <h3>2. Action Shift Invoice Auditor</h3>
             <div class="handle">@action-shift-invoice-auditor · 2 cr</div>
@@ -142,7 +145,7 @@
 
       <div class="card">
         <div class="card-head">
-          <img src="./avatars/avatar_3.png" alt="Weather Shift Coach Avatar" />
+          <img src="https://raw.githubusercontent.com/mykemueller1-ctrl/never86-winterhack-agents/main/docs/avatars/avatar_3.png" alt="Weather Shift Coach Avatar" />
           <div>
             <h3>3. Action Shift Weather Shift Coach</h3>
             <div class="handle">@action-shift-weather-coach · 3 cr (A2A)</div>
@@ -187,6 +190,37 @@
   </main>
 
   <script>
+    const PRESETS = {
+      pizza: {
+        dish: "14-in Holiday Hot Honey Pepperoni Pizza: 14oz dough $0.72, 4oz sauce $0.44, 7.5oz mozzarella $2.18, 3.5oz pepperoni $1.36, 1oz hot honey + box $0.48, menu price $16.50",
+        inv: "Whole-milk mozzarella last week $84.00 for 30 lb, today $92.40 for 28 lb; Cup-and-char pepperoni billed 3 cases delivered 2 @ $68.00",
+        sh: "Friday rush sales $4,200, POS punch wages $1,340",
+        icao: "KSFO"
+      },
+      brisket: {
+        dish: "Smoked Brisket Platter (68% smoker yield): trimmed brisket yield-adjusted $4.62, brioche & pickles $0.74, fries $0.68, 2oz BBQ cup + lid + box $0.44, menu price $18.00",
+        inv: "Canliner 23700 last month $52.20 for 1 case, today $60.80 for 1 case; Green peppers billed 4 cases delivered 3 @ $34.00",
+        sh: "Saturday BBQ dinner sales $5,100, POS punch wages $1,580",
+        icao: "KFOD"
+      },
+      storm: {
+        dish: "Community Tap Wings Basket: 1 lb jumbo wings $2.84, fry oil & buffalo toss $0.52, two 2oz ranch cups + lids $0.38, basket liner $0.14, menu price $14.50",
+        inv: "Mozzarella block last drop $84.00 for 30 lb, storm drop $94.08 for 28 lb; Wing cases billed 5 delivered 4 @ $76.00",
+        sh: "Iowa winter storm shift sales $3,400, POS punch wages $1,260",
+        icao: "KFOD"
+      }
+    };
+
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+      document.getElementById("dishInput").value = p.dish;
+      document.getElementById("invInput").value = p.inv;
+      document.getElementById("shiftInput").value = p.sh;
+      document.getElementById("icaoInput").value = p.icao;
+      runAudit();
+    }
+
     async function sha256Short(str) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 8);
