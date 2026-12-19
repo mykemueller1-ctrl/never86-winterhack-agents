@@ -3,7 +3,7 @@
 ![tag:winterhack](https://img.shields.io/badge/winterhack-113B2B)
 
 ## Overview
-**Action Shift Plate Coster** (`@action-shift-plate-coster`) is a deterministic restaurant food-cost, recipe yield, and menu-pricing AI agent built by 3rd-generation working restaurant owner Myke Mueller (**Never86'd Action Shift** — [Live App](https://app.never86.app/try/recipe) · [2-Min YouTube Demo](https://youtu.be/gLuKjkwtVaU) · [GitHub Repo](https://github.com/mykemueller1-ctrl/never86-winterhack-agents)). Designed for independent 1–5 location restaurant owners, chefs, bar managers, and catering operators, it turns plain-English dish ingredient lines into an exact loaded plate cost, `#1` cost driver breakdown, and `28%` / `30%` target menu prices in under one second. Distilled from **140 live costed restaurant plates** at *Community Tap & Pizza* (Fort Dodge, Iowa).
+**Action Shift Plate Coster** (`@action-shift-plate-coster`) is a deterministic restaurant food-cost, recipe yield, and menu-pricing AI agent built by 3rd-generation working restaurant owner Myke Mueller (**Never86'd Action Shift** — [Live App](https://app.never86.app/try/recipe) · [2-Min YouTube Demo](https://youtu.be/6C8b1TOQSxQ) · [GitHub Repo](https://github.com/mykemueller1-ctrl/never86-winterhack-agents)). Designed for independent 1–5 location restaurant owners, chefs, bar managers, and catering operators, it turns plain-English dish ingredient lines into an exact loaded plate cost, `#1` cost driver breakdown, and `28%` / `30%` target menu prices in under one second. Distilled from **140 live costed restaurant plates** at *Community Tap & Pizza* (Fort Dodge, Iowa).
 
 ## Expected Inputs (AgentChatProtocol v0.3.0)
 Send any natural-language message over ASI:One or Agentverse Chat containing:
