@@ -2,7 +2,7 @@
 ![tag:innovationlab](https://img.shields.io/badge/innovationlab-3D8BD3)
 ![tag:winterhack](https://img.shields.io/badge/winterhack-113B2B)
 
-Instant dish, menu, cocktail, and holiday catering recipe costing agent built by a 3rd-generation working restaurant owner (**Never86'd Action Shift** — `https://app.never86.app/try/recipe`).
+Instant dish, menu, cocktail, and holiday catering recipe costing agent built by 3rd-generation working restaurant operator Myke Mueller (**Never86'd Action Shift** — [Live App](https://app.never86.app/try/recipe) · [2-Min YouTube Demo](https://youtu.be/gLuKjkwtVaU) · [GitHub Repo](https://github.com/mykemueller1-ctrl/never86-winterhack-agents)).
 
 ## What It Does
 - Parses ingredient lines with weights/portions and costs
