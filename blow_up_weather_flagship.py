@@ -219,8 +219,8 @@ def build_shift_reply(prompt: str) -> str:
     epistemic_note = ""
     if not sales_m or not labor_m:
         epistemic_note = (
-            "_(Missing sales or wage inputs are never faked as $0 - showing modeled Friday rush example `sales $4,200, wages $1,340`; "
-            "send `sales $3,800, wages $1,260 in Austin` to run your exact shift!)_\\n\\n"
+            "_(Missing sales or wage inputs are never faked as zero - showing modeled Friday rush example: "
+            "send `sales 3800, wages 1260 in Austin` to run your exact shift!)_\\n\\n"
         )
     sales = float(sales_m.group(1).replace(",", "")) if sales_m else 4200.00
     punch_wages = float(labor_m.group(1).replace(",", "")) if labor_m else 1340.00
@@ -261,7 +261,8 @@ def build_shift_reply(prompt: str) -> str:
         f"- **Live Weather (`NOAA METAR` / `@dbakhru` spec):** `{metar_line}`\\n"
         f"{forecast_bullet}"
         f"- **Sales Pace:** **${sales:,.2f}**\\n"
-        f"- **POS Punch Wages:** **${punch_wages:,.2f}** ({punch_pct}%) != **Est. Loaded Payroll (+14% FICA/WC): ${loaded_payroll:,.2f}** (**{loaded_pct}%**)\\n"
+        f"- **POS Clock-In Punch Wages:** **${punch_wages:,.2f}** ({punch_pct}% raw POS labor)\\n"
+        f"- **Est. Loaded Payroll (+14% FICA/WC):** **${loaded_payroll:,.2f}** (**{loaded_pct}%** true shift load)\\n"
         f"- **Source SHA-256:** `{raw_hash}`\\n\\n"
         f"**ONE Next Move:** {move}\\n"
         f"Run your live restaurant shift free: https://app.never86.app/try?utm_source=asi_one"
