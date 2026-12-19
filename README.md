@@ -6,9 +6,10 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 **Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
-**Demo Videos (Both Preserved Live):**  
-- **Director's Cut V2 (2m05s — Green Peppers + Canliner Audit + Trash Bags + Founder Pitch):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4` (`v2.0.0`)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
-- **Original Submitted Cut V1 (2m12s — kept live as submitted on `#243`):** [Watch `Never86-Winterhack-Demo.mp4` (`v1.0.0`)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v1.0.0/Never86-Winterhack-Demo.mp4)  
+**Demo Videos (Instant YouTube Stream + Both GitHub Releases Preserved Live):**  
+- **Watch Instant 1080p YouTube Demo (`2m05s` Director's Cut — Unlisted):** [https://youtu.be/gLuKjkwtVaU](https://youtu.be/gLuKjkwtVaU)  
+- **Director's Cut V2 MP4 (`v2.0.0` Release):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4`](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
+- **Original Submitted Cut V1 MP4 (`v1.0.0` Release — preserved intact):** [Watch `Never86-Winterhack-Demo.mp4`](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v1.0.0/Never86-Winterhack-Demo.mp4)  
 **Founder:** Myke Mueller — 3rd-generation working restaurant operator (*Community Tap & Pizza*, Fort Dodge, Iowa)
 
 ---
