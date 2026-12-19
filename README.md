@@ -19,10 +19,11 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 
 | Search Query on Agentverse / ASI:One | Rank | Top Result |
 | :--- | :---: | :--- |
+| `"holiday weather labor coach"` | **`#1`** | **`@action-shift-weather-coach` (`4.5 / 5.0` Agentverse Rating · Flagship)** |
+| `"restaurant weather labor"` | **`#1`** | **`@action-shift-weather-coach` (`4.5 / 5.0` Agentverse Rating · Flagship)** |
 | `"restaurant recipe cost"` | **`#1`** | **`@action-shift-plate-coster`** |
 | `"pizza food cost"` | **`#1`** | **`@action-shift-plate-coster`** |
 | `"vendor invoice shrinkflation"` | **`#1`** | **`@action-shift-invoice-auditor`** |
-| `"holiday weather labor coach"` | **`#1`** | **`@action-shift-weather-coach`** |
 | `"action shift"` | **`#1, #2, #3`** | **All 3 Never86'd Action Shift uAgents** |
 
 > **Production Safety Note (Honest Engineering):** During live testing we caught a stateless-worker A2A bounce loop between `@action-shift-weather-coach` and `@dbakhru`'s `Current Weather Data` (which inflated `total_interactions` above real human traffic). We immediately stopped the agent, hardened it in [`fix_shift_loop.py`](./fix_shift_loop.py) with a hard-coded `BLOCKED_LOOP_PEERS` drop list, empty-frame guard, and persistent `ctx.storage` rate-limiting (`rev=3`, verified `delta=0` over 5s), and switched `@action-shift-weather-coach` to fetch live NOAA METAR **directly** rather than bouncing peer-to-peer messages back to `@dbakhru`. We credit `@dbakhru`'s `Current Weather Data` for earlier live A2A integration testing and schema alignment.
@@ -43,9 +44,9 @@ Independent 1–5 location restaurants lose their winter holiday margin to three
 
 | # | Runware Icon | ASI:One Handle & Name | Fetch.ai Agentverse Address | Live Playground | Crewbase Listing |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| **1** | <img src="https://im.runware.ai/image/os/a06dlim3/ws/3/ii/caa9d767-a178-427b-ad53-aa7da6544e6f.png" width="52" /> | **`@action-shift-plate-coster`**<br/>Action Shift Plate Coster | `agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw` | [Chat Live](https://agentverse.ai/agents/details/agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw/playground/chat) | `Free (0 cr)` |
-| **2** | <img src="https://im.runware.ai/image/os/a03d21/ws/3/ii/4e5ee590-bc4a-4d71-9726-0d93f8e21272.png" width="52" /> | **`@action-shift-invoice-auditor`**<br/>Action Shift Invoice Auditor | `agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2` | [Chat Live](https://agentverse.ai/agents/details/agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2/playground/chat) | `2 credits` |
-| **3** | <img src="https://im.runware.ai/image/os/a07dlim3/ws/3/ii/0267344c-c933-4851-a775-7d1e3c08bea8.png" width="52" /> | **`@action-shift-weather-coach`**<br/>Action Shift Weather Shift Coach | `agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9` | [Chat Live](https://agentverse.ai/agents/details/agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9/playground/chat) | `3 credits` |
+| **1 (Flagship · `4.5` Rating)** | <img src="https://im.runware.ai/image/os/a07dlim3/ws/3/ii/0267344c-c933-4851-a775-7d1e3c08bea8.png" width="52" /> | **`@action-shift-weather-coach`**<br/>Action Shift Weather Shift Coach | `agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9` | [Chat Live](https://agentverse.ai/agents/details/agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9/playground/chat) | `3 credits` |
+| **2** | <img src="https://im.runware.ai/image/os/a06dlim3/ws/3/ii/caa9d767-a178-427b-ad53-aa7da6544e6f.png" width="52" /> | **`@action-shift-plate-coster`**<br/>Action Shift Plate Coster | `agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw` | [Chat Live](https://agentverse.ai/agents/details/agent1qvdxjqjkxwlv0w7eewpsz6h3lexdjvnx8tgr0kflw6vuk9020nzykxnzqjw/playground/chat) | `Free (0 cr)` |
+| **3** | <img src="https://im.runware.ai/image/os/a03d21/ws/3/ii/4e5ee590-bc4a-4d71-9726-0d93f8e21272.png" width="52" /> | **`@action-shift-invoice-auditor`**<br/>Action Shift Invoice Auditor | `agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2` | [Chat Live](https://agentverse.ai/agents/details/agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2/playground/chat) | `2 credits` |
 | **4** | `SKILL.md` | **Invoice Shrinkflation & Shortage Math Skill** | [`skills/invoice_shrinkflation_auditor/`](./skills/invoice_shrinkflation_auditor) | Zero-dep CLI | `1 credit` |
 | **5** | `SKILL.md` | **Penny-Accurate Plate, Yield & Packaging Skill** | [`skills/penny_accurate_plate_coster/`](./skills/penny_accurate_plate_coster) | Zero-dep CLI | `Free (0 cr)` |
 | **6** | `SKILL.md` | **Prime-Cost & Live NOAA Weather Shift Guard Skill** | [`skills/prime_cost_shift_guard/`](./skills/prime_cost_shift_guard) | Zero-dep CLI | `Free (0 cr)` |
