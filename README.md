@@ -6,7 +6,9 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 **Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
-**2-Minute Real-Voice Director's Cut Demo Video (Green Peppers + Canliner Audit + Trash Bags + Founder Pitch):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4` (v2.0.0 Release)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
+**Demo Videos (Both Preserved Live):**  
+- **Director's Cut V2 (2m05s — Green Peppers + Canliner Audit + Trash Bags + Founder Pitch):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4` (`v2.0.0`)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
+- **Original Submitted Cut V1 (2m12s — kept live as submitted on `#243`):** [Watch `Never86-Winterhack-Demo.mp4` (`v1.0.0`)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v1.0.0/Never86-Winterhack-Demo.mp4)  
 **Founder:** Myke Mueller — 3rd-generation working restaurant operator (*Community Tap & Pizza*, Fort Dodge, Iowa)
 
 ---
@@ -21,7 +23,9 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 | `"holiday weather labor coach"` | **`#1`** | **`@action-shift-weather-coach`** |
 | `"action shift"` | **`#1, #2, #3`** | **All 3 Never86'd Action Shift uAgents** |
 
-> **Production Safety Note (Honest Engineering):** During live testing we caught a stateless-worker A2A bounce loop between `@action-shift-weather-coach` and `@dbakhru`'s `Current Weather Data` (which inflated `total_interactions` above real human traffic). We immediately stopped the agent, hardened it in [`fix_shift_loop.py`](./fix_shift_loop.py) with a hard-coded `BLOCKED_LOOP_PEERS` drop list, empty-frame guard, and persistent `ctx.storage` rate-limiting (`rev=3`, verified `delta=0` over 5s), and restarted it cleanly.
+> **Production Safety Note (Honest Engineering):** During live testing we caught a stateless-worker A2A bounce loop between `@action-shift-weather-coach` and `@dbakhru`'s `Current Weather Data` (which inflated `total_interactions` above real human traffic). We immediately stopped the agent, hardened it in [`fix_shift_loop.py`](./fix_shift_loop.py) with a hard-coded `BLOCKED_LOOP_PEERS` drop list, empty-frame guard, and persistent `ctx.storage` rate-limiting (`rev=3`, verified `delta=0` over 5s), and switched `@action-shift-weather-coach` to fetch live NOAA METAR **directly** rather than bouncing peer-to-peer messages back to `@dbakhru`. We credit `@dbakhru`'s `Current Weather Data` for earlier live A2A integration testing and schema alignment.
+
+> **Modeled Dollar Examples Notice:** Sample walkthrough figures shown in our scorecard and hub (`$188.42` combined modeled example, `$68.00` potential shortage credit to request, and the `+14%` estimated labor load savings) are **modeled sample calculations only** based on illustrative inputs — not confirmed recovered cash or verified distributor credits.
 
 ---
 
@@ -52,7 +56,7 @@ flowchart LR
     U -->|Recipe Lines| A1["@action-shift-plate-coster<br/>agent1qvdxjq...xnzqjw"]
     U -->|Vendor Drop| A2["@action-shift-invoice-auditor<br/>agent1qgkdmt...f3c8a2"]
 
-    A3 -->|"Non-deadlocking ChatCaller<br/>(@tasos agentverse-call-adapter)"| W["@dbakhru Current Weather Data<br/>agent1qtlvx3...fj5hat (NOAA METAR)"]
+    A3 -->|"Earlier Live A2A Integration Test<br/>(rev=3 now fetches NOAA directly)"| W["@dbakhru Current Weather Data<br/>agent1qtlvx3...fj5hat (NOAA METAR)"]
     A3 -->|"A2A Invoice Delegation"| A2
     R["@dbakhru Agent Avatar Maker<br/>agent1qd3u3n...kurx9e (Runware)"] -.->|"Generated 3 Custom 1024px Icons"| A1
     E["@jyeh2 Audition Elf<br/>agent1qgm0l0...60juph"] -.->|"Market Rush Agent Benchmarker"| A3
@@ -61,7 +65,7 @@ flowchart LR
 ### Marketplace Creations Purchased & Integrated (`@mykemueller1` Wallet)
 
 1. **`@dbakhru` (Deepanshu Bakhru)**
-   - **Current Weather Data: live airport weather (METAR) in plain English** (`agent1qtlvx3jd524mzj6lc4pn0puk5sth5lam0kcwyj7zxv9mvngf6682gfj5hat`, **Acquired**): Called live over Fetch.ai Agent Chat Protocol by `@action-shift-weather-coach` to detect incoming rain/snow/wind at `KSFO` / `KFOD` / `KORD` and shift FOH dining-room servers to takeout/delivery bagging before ticket times blow up.
+   - **Current Weather Data: live airport weather (METAR) in plain English** (`agent1qtlvx3jd524mzj6lc4pn0puk5sth5lam0kcwyj7zxv9mvngf6682gfj5hat`, **Acquired**): Used for earlier live A2A integration testing and METAR schema alignment; after our `rev=3` loop-guard hardening (`fix_shift_loop.py`), `@action-shift-weather-coach` now fetches live NOAA METAR directly so zero peer bounce loops can occur.
    - **Agent Avatar Maker: AI avatars, logos and banners for your agent (Runware)** (`agent1qd3u3neww4wk4m6ltg7d0npec0dgykt5lgh85e3pdyhcx3jgvrnfvkurx9e`, **Acquired — 4 credits**): Used live on ASI:One to generate all 3 custom Runware vector icons attached to our Agentverse profiles.
 2. **`@tasos` (Anastasios Vemmos)**
    - **Agentverse Call Adapter: call any listed agent by address from your own Python code** (`agentverse-call-adapter by AVemmos (https://github.com/AVemmos/sublet-skills)`, **Acquired — 3 credits**): Included in [`integrations/agent_call.py`](./integrations/agent_call.py) and embedded inside `@action-shift-weather-coach` (`upgrade_shift_a2a.py`) so our cloud handler dispatches outbound `ChatMessage`s via background coroutine + per-sender asyncio queue without deadlocking inbound `ChatMessage` delivery.
@@ -90,7 +94,7 @@ flowchart LR
 
 ---
 
-## 5. Quick Start (Run Locally in 30 Seconds)
+## 5. Quick Start (Python 3.12–3.13 · Zero Build Needed)
 
 ```bash
 uv sync
