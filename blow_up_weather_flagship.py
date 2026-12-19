@@ -213,9 +213,26 @@ def build_shift_reply(prompt: str) -> str:
     if any(w in lower for w in ["snow", "blizzard", "storm", "pouring", "rain", "freezing", "ice"]):
         bad_wx = True
 
-    sales_m = re.search(r"sales?\\s*(?:of|at|around|pace)?\\s*[:=]?\\s*\\$?\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)", prompt, re.IGNORECASE)
-    labor_m = re.search(r"(?:labor|wages?|payroll)\\s*(?:of|at|around|cost)?\\s*[:=]?\\s*\\$?\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)", prompt, re.IGNORECASE)
+    sales_m = re.search(
+        r"sales?\\s*(?:of|at|around|pace)?\\s*[:=]?\\s*\\$\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)"
+        r"|sales?\\s*[:=]\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)"
+        r"|\\$\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)\\s*(?:in\\s+|of\\s+)?(?:net\\s+|shift\\s+)?sales\\b"
+        r"|\\bsales\\s+(\\d{3,6}(?:\\.\\d{1,2})?)\\b",
+        prompt,
+        re.IGNORECASE,
+    )
+    labor_m = re.search(
+        r"(?:labor|wages?|payroll)\\s*(?:of|at|around|cost)?\\s*[:=]?\\s*\\$\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)"
+        r"|(?:labor|wages?|payroll)\\s*[:=]\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)"
+        r"|\\$\\s*(\\d+(?:,\\d{3})*(?:\\.\\d{1,2})?)\\s*(?:in\\s+|of\\s+)?(?:pos\\s+|clock-in\\s+|punch\\s+)?(?:labor|wages?|payroll)\\b"
+        r"|\\b(?:labor|wages?|payroll)\\s+(\\d{3,6}(?:\\.\\d{1,2})?)\\b",
+        prompt,
+        re.IGNORECASE,
+    )
     staff_m = re.search(r"(\\d+)\\s*(?:staff|crew|servers?|cooks?|employees?).*?\\$\\s*(\\d+(?:\\.\\d{1,2})?)\\s*(?:/|\\s*per\\s*|\\s*an?\\s*)?(?:hr|hour)", prompt, re.IGNORECASE)
+
+    sales_str = next((g for g in sales_m.groups() if g), None) if sales_m else None
+    labor_str = next((g for g in labor_m.groups() if g), None) if labor_m else None
 
     derived_staff_wages = None
     if not labor_m and staff_m:
@@ -226,13 +243,13 @@ def build_shift_reply(prompt: str) -> str:
         derived_staff_wages = round(headcount * hr_rate * shift_hrs, 2)
 
     epistemic_note = ""
-    if not sales_m or (not labor_m and derived_staff_wages is None):
+    if not sales_str or (not labor_str and derived_staff_wages is None):
         epistemic_note = (
             "_(Missing sales or wage inputs are never faked as zero - showing modeled rush baseline alongside your live weather; "
             "send `sales 3800, wages 1260 in Austin` to run your exact shift numbers!)_\\n\\n"
         )
-    sales = float(sales_m.group(1).replace(",", "")) if sales_m else 4200.00
-    punch_wages = float(labor_m.group(1).replace(",", "")) if labor_m else (derived_staff_wages if derived_staff_wages is not None else 1340.00)
+    sales = float(sales_str.replace(",", "")) if sales_str else 4200.00
+    punch_wages = float(labor_str.replace(",", "")) if labor_str else (derived_staff_wages if derived_staff_wages is not None else 1340.00)
     loaded_payroll = round(punch_wages * 1.14, 2)
     punch_pct = round((punch_wages / sales) * 100, 1) if sales > 0 else 0.0
     loaded_pct = round((loaded_payroll / sales) * 100, 1) if sales > 0 else 0.0
@@ -271,7 +288,7 @@ def build_shift_reply(prompt: str) -> str:
         f"{forecast_bullet}"
         f"- **Sales Pace:** **${sales:,.2f}**\\n"
         f"- **POS Clock-In Punch Wages:** **${punch_wages:,.2f}** ({punch_pct}% raw POS labor)\\n"
-        f"- **Est. Loaded Payroll (+14% FICA/WC):** **${loaded_payroll:,.2f}** (**{loaded_pct}%** true shift load)\\n"
+        f"- **Est. Loaded Payroll (+14% FICA/WC):** **${loaded_payroll:,.2f}** (**{loaded_pct}%** vs 30.0% target - {'OVER 30% TARGET' if loaded_pct > 30.0 else 'ON/UNDER 30% TARGET'})\\n"
         f"- **Source SHA-256:** `{raw_hash}`\\n\\n"
         f"**ONE Next Move:** {move}\\n"
         f"Run your live restaurant shift free: https://app.never86.app/try?utm_source=asi_one"
