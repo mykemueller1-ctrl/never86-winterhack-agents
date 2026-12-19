@@ -6,7 +6,7 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 **Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
-**Interactive Multi-Agent Command Hub (Zero-Install Web Sandbox):** [Open Interactive Command Hub](https://raw.githack.com/mykemueller1-ctrl/never86-winterhack-agents/main/docs/index.html)  
+**Interactive Multi-Agent Command Hub (Zero-Install Web Sandbox):** [Open Interactive Command Hub](https://rawcdn.githack.com/mykemueller1-ctrl/never86-winterhack-agents/d3612e8abe7c38c084298d237d365b44b27a7804/docs/index.html)  
 **Demo Videos (Instant YouTube Stream + Both GitHub Releases Preserved Live):**  
 - **Watch Instant 1080p YouTube Demo (`2m05s` Director's Cut — Unlisted):** [https://youtu.be/gLuKjkwtVaU](https://youtu.be/gLuKjkwtVaU)  
 - **Director's Cut V2 MP4 (`v2.0.0` Release):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4`](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
