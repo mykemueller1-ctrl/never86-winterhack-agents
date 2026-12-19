@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#113B2B"/>
-  <rect x="6" y="50" width="52" height="6" rx="3" fill="#B95D10"/>
-  <text x="32" y="39" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="24" fill="#F6F2EA">86</text>
-</svg>
