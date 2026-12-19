@@ -6,6 +6,7 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 **Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
+**Interactive Multi-Agent Command Hub (GitHub Pages):** [https://mykemueller1-ctrl.github.io/never86-winterhack-agents/](https://mykemueller1-ctrl.github.io/never86-winterhack-agents/)  
 **Demo Videos (Instant YouTube Stream + Both GitHub Releases Preserved Live):**  
 - **Watch Instant 1080p YouTube Demo (`2m05s` Director's Cut — Unlisted):** [https://youtu.be/gLuKjkwtVaU](https://youtu.be/gLuKjkwtVaU)  
 - **Director's Cut V2 MP4 (`v2.0.0` Release):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4`](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
@@ -79,8 +80,8 @@ flowchart LR
 
 ## 3. Live Visual Proof & Screenshots
 
-### Holiday Rush Multi-Agent Command Hub (`$188.42 Recovered Tonight`)
-![Holiday Rush Multi-Agent Command Hub](./docs/screenshots/frame_28.png)
+### Interactive Multi-Agent Command Hub (`$188.42` Modeled Single-Shift Example)
+![Interactive Multi-Agent Command Hub](./docs/screenshots/command_hub_v2.png)
 
 ### Crewbase Builder Exchange (`@mykemueller1` — 4 Listings Published + 4 Creations Acquired)
 ![Crewbase Marketplace Wallet](./docs/screenshots/rec_74.png)
