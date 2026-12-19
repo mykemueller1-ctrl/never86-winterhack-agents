@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "networks": {
+    "community_tap_pizza": {}
+  }
+}
