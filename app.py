@@ -285,9 +285,9 @@ def home() -> str:
 
     <div id="summaryBanner" class="banner-impact" style="display:none">
       <div>
-        <div style="font-size:12px;font-weight:700;color:var(--emerald);text-transform:uppercase">Verified Multi-Agent Dollar Recovery Tonight</div>
+        <div style="font-size:12px;font-weight:700;color:var(--emerald);text-transform:uppercase">Modeled Example Only (Potential Credit + Est. Labor)</div>
         <div id="totalUsd" class="big-num">$0.00</div>
-        <div style="font-size:12px;color:var(--muted)">Missing data is never faked as $0 · POS punch wages != loaded payroll · SHA-256 source receipts</div>
+        <div style="font-size:12px;color:var(--muted)">Not confirmed cash savings · Potential shortage credit to request · Labor portion estimated (+14% load)</div>
       </div>
       <div id="supplierDraft" style="max-width:560px;font-size:12.5px;background:#fff;padding:10px 12px;border-radius:8px;border:1px solid var(--border)"></div>
     </div>
@@ -330,7 +330,7 @@ def home() -> str:
       const f0 = inv.findings[0] || {{}};
       document.getElementById('invOut').innerHTML = `
         <hr style="border:0;border-top:1px solid #eee;margin:10px 0"/>
-        <div><strong>Immediate Shortage Credit:</strong> $${{inv.immediate_credit_recoverable_usd.toFixed(2)}}</div>
+        <div><strong>Potential Shortage Credit to Request:</strong> $${{inv.immediate_credit_recoverable_usd.toFixed(2)}}</div>
         <div><strong>Unit Price Drift:</strong> ${{f0.true_unit_change_pct !== undefined ? f0.true_unit_change_pct + '% (' + (f0.exceeds_5pct_gate ? 'OVER 5% GATE' : 'OK') + ')' : 'Checked'}}</div>
         <div class="move-box">${{inv.one_next_move}}</div>
       `;
@@ -343,7 +343,7 @@ def home() -> str:
       `;
 
       document.getElementById('summaryBanner').style.display = 'flex';
-      document.getElementById('totalUsd').textContent = '$' + data.combined_holiday_rush_recovery_tonight_usd.toFixed(2) + ' Tonight';
+      document.getElementById('totalUsd').textContent = '$' + data.combined_holiday_rush_recovery_tonight_usd.toFixed(2) + ' Modeled Example';
       document.getElementById('supplierDraft').innerHTML = '<strong>Ready Supplier Credit Text (SHA-256 ' + inv.sha256_source.slice(0,8) + '):</strong><br/>' + inv.supplier_text_draft;
     }}
     runBrief();
