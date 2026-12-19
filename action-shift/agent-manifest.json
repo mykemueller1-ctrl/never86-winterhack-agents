@@ -1,0 +1,82 @@
+{
+  "brand": "Never86'd Action Shift Kitchen Ops",
+  "networks": [
+    {
+      "name": "action_shift_kitchen_ops",
+      "front_man": "action_shift_ops_assistant",
+      "hocon": "./action_shift_kitchen_ops.network.json",
+      "description": "Audit loaded plate costs, distributor pack-size shrinkflation, shorted deliveries, and deck-oven catering lead-times.",
+      "tags": [
+        "agentified-website",
+        "restaurant-operations",
+        "never86"
+      ],
+      "sample_queries": [
+        "Which pizza on the benchmark table has the highest food cost percentage, and what is its #1 cost driver?",
+        "Estimate oven prep and delivery lead-time for 18 pizzas during a winter_storm.",
+        "Audit Whole-Milk Mozzarella when prior cases were $84 for 30 lb, today is $92.40 for 28 lb, with 3 cases billed and 2 delivered.",
+        "Stage a simulated supplier credit memo for Midwest Foodservice Rep on the current invoice calculator.",
+        "Can you wire an ACH bank refund or edit live employee payroll timecards from this page?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only; shares read-only kitchen ops and catering prep estimates with calling agentic websites via its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "action_shift_kitchen_ops",
+    "front_man": "action_shift_ops_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#113B2B"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "action_shift_kitchen_ops",
+        "front_man": "action_shift_ops_assistant",
+        "aliases": [
+          "action_shift_kitchen_ops",
+          "action_shift_ops_assistant"
+        ],
+        "url": "action_shift_kitchen_ops"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_kitchen_ops_state",
+      "estimate_catering_prep",
+      "audit_invoice_line",
+      "set_invoice_calculator",
+      "stage_demo_credit_memo"
+    ]
+  }
+}

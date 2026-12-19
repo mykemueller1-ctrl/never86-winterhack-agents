@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Never86'd Action Shift Kitchen Ops: open agentic plate-costing, vendor invoice shrinkflation auditing, and catering oven prep guard.">
+    <title>Never86'd Action Shift · Open Agentic Kitchen Margin & Prep Guard</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Never86'd <span>Action Shift</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#plates">Plate Economics</a>
+        <a href="#invoice-auditor">Invoice Auditor</a>
+        <a href="#catering-ops">Catering &amp; Shift Guard</a>
+        <a href="#assistant">Ask Action Shift</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Fort Dodge, Iowa · Built by 3rd-Generation Operator Myke Mueller</p>
+        <h1 id="welcome">Less Hunting. More Action.<br>Open Agentic Kitchen Margin &amp; Catering Ops.</h1>
+        <p>Deterministic food-cost math, pack-size shrinkflation checks, and deck-oven catering readiness published on the Open Agentic Web so restaurant storefronts and operator assistants can coordinate directly in the browser.</p>
+        <p id="demo-note" class="demo-note">Open Agentic Web workbench — supplier credit memos logged on this page stay in local tab memory. Production owner seat: <a href="https://app.never86.app/try" style="color:#FFD59E">app.never86.app/try</a>.</p>
+      </section>
+
+      <div class="ordering-layout">
+        <section id="plates" class="panel-card" aria-labelledby="plates-heading">
+          <h2 id="plates-heading">Benchmark Plate Economics (+3% Prep Waste Buffer)</h2>
+          <p id="plates-note">Every recipe separates raw ingredient cost from +3% kitchen prep waste, flags the #1 cost driver, and shows 30% and 28% target menu prices.</p>
+          <table class="ops-table" aria-label="Benchmark plate costs">
+            <thead>
+              <tr><th>Menu Item</th><th>Loaded Cost</th><th>Menu Price</th><th>Food Cost %</th><th>#1 Driver</th></tr>
+            </thead>
+            <tbody id="plates-tbody"></tbody>
+          </table>
+
+          <h3 id="catering-ops" style="margin-top:24px;color:#113B2B">Deck-Oven Catering Prep &amp; Shift Labor Rules</h3>
+          <p id="catering-note">Two brick-deck ovens bake up to 16 large pizzas every 12 minutes, plus 20 minutes dough temper &amp; box assembly. Rain adds 12 minutes delivery buffer; winter storm adds 25 minutes. POS clock-in wages are multiplied by 1.14 (+14% estimated FICA and workers' comp) and missing inputs are never faked as $0.</p>
+        </section>
+
+        <section id="invoice-auditor" class="cart" aria-labelledby="auditor-heading">
+          <h2 id="auditor-heading">Vendor Invoice Shrinkflation &amp; Shortage Auditor</h2>
+          <p id="auditor-rule">Flags per-unit price creep strictly above 5.0% (including hidden pack-size shrink) and computes shorted-case credit due before the 4:00 PM distributor cutoff.</p>
+          <form id="audit-form">
+            <label for="item-name">Ingredient / SKU</label>
+            <input id="item-name" name="itemName" value="Whole-Milk Mozzarella Case" required maxlength="80">
+            <label for="prev-price">Prior Case Price (USD)</label>
+            <input id="prev-price" name="prevCasePrice" type="number" step="0.01" min="0.01" max="5000" value="84.00" required>
+            <label for="prev-units">Prior Pack Weight (lb per case)</label>
+            <input id="prev-units" name="prevPackUnits" type="number" step="0.1" min="0.1" max="500" value="30" required>
+            <label for="curr-price">Current Case Price (USD)</label>
+            <input id="curr-price" name="currCasePrice" type="number" step="0.01" min="0.01" max="5000" value="92.40" required>
+            <label for="curr-units">Current Pack Weight (lb per case)</label>
+            <input id="curr-units" name="currPackUnits" type="number" step="0.1" min="0.1" max="500" value="28" required>
+            <label for="billed-cases">Cases Billed</label>
+            <input id="billed-cases" name="billedCases" type="number" step="1" min="1" max="200" value="3" required>
+            <label for="delivered-cases">Cases Delivered</label>
+            <input id="delivered-cases" name="deliveredCases" type="number" step="1" min="0" max="200" value="2" required>
+            <label for="rep-name">Distributor Rep Name</label>
+            <input id="rep-name" name="repName" value="Midwest Foodservice Rep" required maxlength="80">
+            <button id="stage-memo-btn" type="submit">Stage simulated supplier credit memo</button>
+          </form>
+          <div id="audit-preview" class="result-box" role="status"></div>
+        </section>
+      </div>
+
+      <section id="memo-confirmation" class="confirmation" aria-labelledby="memo-heading" tabindex="-1" hidden>
+        <p class="eyebrow">Action Shift Corrections Ledger (Simulated)</p>
+        <h2 id="memo-heading">Supplier Credit Request Staged</h2>
+        <p id="memo-summary"></p>
+        <p id="memo-text"></p>
+      </section>
+
+      <section id="visit" class="visit" aria-labelledby="visit-heading">
+        <h2 id="visit-heading">Connected Storefront &amp; Production App</h2>
+        <p id="partner-note">Connected storefront on the Open Agentic Web: <a href="https://raw.githack.com/mykemueller1-ctrl/never86-winterhack-agents/open-agentic-web/community-tap/index.html">Community Tap &amp; Pizza (Fort Dodge Menu &amp; Catering)</a>. Operators running 1 to 5 locations can claim their free owner seat at <a href="https://app.never86.app/try">Never86'd Action Shift (app.never86.app/try)</a>.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Never86'd Action Shift</h2>
+        <p>Audit plate margins, check a distributor delivery for pack-size shrinkflation or shorted cases, estimate oven prep lead-times for group pizza orders, or stage a simulated supplier credit memo.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in AI model settings below. You confirm any staged credit memo before it is logged.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the calculator directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+    </main>
+    <footer>Never86'd Action Shift · Fort Dodge, Iowa · Open Agentic Web Kitchen Margin &amp; Catering Guard</footer>
+  </body>
+</html>

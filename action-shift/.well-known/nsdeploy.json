@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "action_shift_kitchen_ops",
+      "front_man": "action_shift_ops_assistant",
+      "aliases": [
+        "action_shift_kitchen_ops",
+        "action_shift_ops_assistant"
+      ],
+      "url": "action_shift_kitchen_ops"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

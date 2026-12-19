@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "action_shift_kitchen_ops"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
