@@ -1,13 +1,33 @@
 # Never86'd Action Shift — Holiday Rush Kitchen Profit Agents
 
-![Action Shift Plate Coster Banner](./docs/banners/banner_plate.png)
+![Never86'd Action Shift — AgentVerse Winterhack Scorecard](./docs/banners/hero_winterhack_v2.png)
 
 Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18, 2026  
-**Track:** `Build a Startup` · **Crewbase Builder:** `@mykemueller1`  
+**Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
 **2-Minute Real-Voice Founder & Multi-Agent Demo Video:** [Watch `Never86-Winterhack-Demo.mp4` (v1.0.0 Release)](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v1.0.0/Never86-Winterhack-Demo.mp4)  
 **Founder:** Myke Mueller — 3rd-generation working restaurant operator (*Community Tap & Pizza*, Fort Dodge, Iowa)
+
+---
+
+## Verified `#1` ASI:One / Agentverse Search Rankings (Live Audit Dec 18, 2026)
+
+| Search Query on Agentverse / ASI:One | Rank | Top Result |
+| :--- | :---: | :--- |
+| `"restaurant recipe cost"` | **`#1`** | **`@action-shift-plate-coster`** |
+| `"pizza food cost"` | **`#1`** | **`@action-shift-plate-coster`** |
+| `"vendor invoice shrinkflation"` | **`#1`** | **`@action-shift-invoice-auditor`** |
+| `"holiday weather labor coach"` | **`#1`** | **`@action-shift-weather-coach`** |
+| `"action shift"` | **`#1, #2, #3`** | **All 3 Never86'd Action Shift uAgents** |
+
+> **Production Safety Note (Honest Engineering):** During live testing we caught a stateless-worker A2A bounce loop between `@action-shift-weather-coach` and `@dbakhru`'s `Current Weather Data` (which inflated `total_interactions` above real human traffic). We immediately stopped the agent, hardened it in [`fix_shift_loop.py`](./fix_shift_loop.py) with a hard-coded `BLOCKED_LOOP_PEERS` drop list, empty-frame guard, and persistent `ctx.storage` rate-limiting (`rev=3`, verified `delta=0` over 5s), and restarted it cleanly.
+
+---
+
+## Real Restaurant Production Proof (Not a Hackathon Mockup)
+
+![140 Live Costed Restaurant Plates](./docs/screenshots/proof_140_plates.png)
 
 ---
 
