@@ -51,6 +51,12 @@ Independent 1–5 location restaurants lose their winter holiday margin to three
 | **5** | `SKILL.md` | **Penny-Accurate Plate, Yield & Packaging Skill** | [`skills/penny_accurate_plate_coster/`](./skills/penny_accurate_plate_coster) | Zero-dep CLI | `Free (0 cr)` |
 | **6** | `SKILL.md` | **Prime-Cost & Live NOAA Weather Shift Guard Skill** | [`skills/prime_cost_shift_guard/`](./skills/prime_cost_shift_guard) | Zero-dep CLI | `Free (0 cr)` |
 
+
+### Verified Live `ASI:One` Shared Chat Transcripts (Official Fetch.ai Track `winter-68f094c7`)
+- **`@action-shift-plate-coster` Shared Chat:** [https://asi1.ai/shared-chat/b102bf00-b504-4e2b-ab42-f0a504ee99be](https://asi1.ai/shared-chat/b102bf00-b504-4e2b-ab42-f0a504ee99be)
+- **`@action-shift-invoice-auditor` Shared Chat:** [https://asi1.ai/shared-chat/4ba247d3-9bbf-40a4-8474-468555176c68](https://asi1.ai/shared-chat/4ba247d3-9bbf-40a4-8474-468555176c68)
+- **`@action-shift-weather-coach` Shared Chat:** [https://asi1.ai/shared-chat/419eea80-e8eb-4903-bade-330e32f3f006](https://asi1.ai/shared-chat/419eea80-e8eb-4903-bade-330e32f3f006)
+
 ---
 
 ## 2. Multi-Agent Architecture & How Bought Creations Work Together
