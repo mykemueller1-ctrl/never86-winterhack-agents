@@ -6,7 +6,7 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 **Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
-**Interactive Multi-Agent Command Hub (GitHub Pages):** [https://mykemueller1-ctrl.github.io/never86-winterhack-agents/](https://mykemueller1-ctrl.github.io/never86-winterhack-agents/)  
+**Interactive Multi-Agent Command Hub (Zero-Install Web Sandbox):** [Open Interactive Command Hub](https://raw.githack.com/mykemueller1-ctrl/never86-winterhack-agents/main/docs/index.html)  
 **Demo Videos (Instant YouTube Stream + Both GitHub Releases Preserved Live):**  
 - **Watch Instant 1080p YouTube Demo (`2m05s` Director's Cut — Unlisted):** [https://youtu.be/gLuKjkwtVaU](https://youtu.be/gLuKjkwtVaU)  
 - **Director's Cut V2 MP4 (`v2.0.0` Release):** [Watch `Never86-Winterhack-DirectorCut-v2.mp4`](https://github.com/mykemueller1-ctrl/never86-winterhack-agents/releases/download/v2.0.0/Never86-Winterhack-DirectorCut-v2.mp4)  
@@ -47,6 +47,8 @@ Independent 1–5 location restaurants lose their winter holiday margin to three
 | **2** | <img src="https://im.runware.ai/image/os/a03d21/ws/3/ii/4e5ee590-bc4a-4d71-9726-0d93f8e21272.png" width="52" /> | **`@action-shift-invoice-auditor`**<br/>Action Shift Invoice Auditor | `agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2` | [Chat Live](https://agentverse.ai/agents/details/agent1qgkdmt56ntynngahkpsvlyr0r2zr90jam4sg0pm622n2r34gukqxqf3c8a2/playground/chat) | `2 credits` |
 | **3** | <img src="https://im.runware.ai/image/os/a07dlim3/ws/3/ii/0267344c-c933-4851-a775-7d1e3c08bea8.png" width="52" /> | **`@action-shift-weather-coach`**<br/>Action Shift Weather Shift Coach | `agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9` | [Chat Live](https://agentverse.ai/agents/details/agent1q2hdevvrrmcghqqyw8dpmma9uukaxyj689z3f5pt8a2fmp2huvrxvwwvap9/playground/chat) | `3 credits` |
 | **4** | `SKILL.md` | **Invoice Shrinkflation & Shortage Math Skill** | [`skills/invoice_shrinkflation_auditor/`](./skills/invoice_shrinkflation_auditor) | Zero-dep CLI | `1 credit` |
+| **5** | `SKILL.md` | **Penny-Accurate Plate, Yield & Packaging Skill** | [`skills/penny_accurate_plate_coster/`](./skills/penny_accurate_plate_coster) | Zero-dep CLI | `Free (0 cr)` |
+| **6** | `SKILL.md` | **Prime-Cost & Live NOAA Weather Shift Guard Skill** | [`skills/prime_cost_shift_guard/`](./skills/prime_cost_shift_guard) | Zero-dep CLI | `Free (0 cr)` |
 
 ---
 
