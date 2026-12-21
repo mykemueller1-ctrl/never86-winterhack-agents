@@ -6,6 +6,7 @@ Built for **AgentVerse Winterhack (Christmas Edition)** — Friday, December 18,
 **Track:** `Build a Startup` · **Crewbase Project `#243` (`@mykemueller1`)** · **5 Approved Marketplace Sales (`11 pts`)**  
 **Sponsors Integrated:** `Fetch.ai` (`uAgents`, `Agentverse Cloud`, `ASI:One`), `Runware` (via `@dbakhru` Agent Avatar Maker), `Finch`  
 **Live Production Startup App:** [https://app.never86.app/try](https://app.never86.app/try) & [https://app.never86.app/try/recipe](https://app.never86.app/try/recipe)  
+**Free browser check for operators** — [Compare two matching invoice prices](https://never86d-case-price-check.never86-d-9722.chatgpt.site/?utm_source=github&utm_medium=referral&utm_campaign=case_check_free&utm_content=agents_readme) without an account or credits. [Try the fictional test case](https://never86d-case-price-check.never86-d-9722.chatgpt.site/example.json) with your own assistant.  
 **Interactive Multi-Agent Command Hub (Zero-Install Web Sandbox):** [Open Interactive Command Hub](https://rawcdn.githack.com/mykemueller1-ctrl/never86-winterhack-agents/68e98b0093d580d986e37eda684de1d537c6ce1d/docs/index.html)  
 **Demo Videos (Instant YouTube Stream + Both GitHub Releases Preserved Live):**  
 - **Watch Public 1080p `@Myke86d` YouTube Demo (`2m05s` Director's Cut):** [https://youtu.be/6C8b1TOQSxQ](https://youtu.be/6C8b1TOQSxQ) *(Backup mirror: [youtu.be/gLuKjkwtVaU](https://youtu.be/gLuKjkwtVaU))*  
