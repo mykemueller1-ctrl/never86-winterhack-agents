@@ -1,4 +1,4 @@
-import { App } from "./script.js";
+import { App } from "./script.js?v=20261223";
 
 class SiteActions {
   static registerActions(actions) {
