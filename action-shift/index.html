@@ -34,13 +34,31 @@
           <p id="plates-note">Every recipe separates raw ingredient cost from +3% kitchen prep waste, flags the #1 cost driver, and shows 30% and 28% target menu prices.</p>
           <table class="ops-table" aria-label="Benchmark plate costs">
             <thead>
-              <tr><th>Menu Item</th><th>Loaded Cost</th><th>Menu Price</th><th>Food Cost %</th><th>#1 Driver</th></tr>
+              <tr><th>Menu Item</th><th>Loaded Cost</th><th>Menu Price</th><th>Food Cost %</th><th>30% Target</th><th>28% Target</th><th>#1 Driver</th></tr>
             </thead>
             <tbody id="plates-tbody"></tbody>
           </table>
 
-          <h3 id="catering-ops" style="margin-top:24px;color:#113B2B">Deck-Oven Catering Prep &amp; Shift Labor Rules</h3>
+          <h3 id="catering-ops" style="margin-top:24px;color:#113B2B">Deck-Oven Catering Prep &amp; Shift Labor Estimator</h3>
           <p id="catering-note">Two brick-deck ovens bake up to 16 large pizzas every 12 minutes, plus 20 minutes dough temper &amp; box assembly. Rain adds 12 minutes delivery buffer; winter storm adds 25 minutes. POS clock-in wages are multiplied by 1.14 (+14% estimated FICA and workers' comp) and missing inputs are never faked as $0.</p>
+          <form id="catering-form" class="catering-form">
+            <div class="catering-row">
+              <div>
+                <label for="catering-count">Pizzas in Order (1–60)</label>
+                <input id="catering-count" name="totalPizzas" type="number" min="1" max="60" step="1" value="18" required>
+              </div>
+              <div>
+                <label for="catering-weather">Weather Condition</label>
+                <select id="catering-weather" name="weatherCondition">
+                  <option value="clear">Clear</option>
+                  <option value="rain">Rain (+12 min delivery buffer)</option>
+                  <option value="winter_storm">Winter storm (+25 min delivery buffer)</option>
+                </select>
+              </div>
+            </div>
+            <button id="catering-calc-btn" type="submit" style="margin-top:10px">Estimate deck-oven prep lead time</button>
+          </form>
+          <div id="catering-preview" class="result-box" role="status"></div>
         </section>
 
         <section id="invoice-auditor" class="cart" aria-labelledby="auditor-heading">
@@ -76,9 +94,20 @@
         <p id="memo-text"></p>
       </section>
 
+      <dialog id="memo-confirm-dialog" class="confirm-dialog" aria-labelledby="memo-dialog-title">
+        <h3 id="memo-dialog-title">Confirm Simulated Supplier Credit Memo</h3>
+        <p id="memo-dialog-summary"></p>
+        <p id="memo-dialog-note" style="font-size:0.95rem"></p>
+        <p class="dialog-note">No email is sent to any vendor — staged locally in browser memory only.</p>
+        <div class="dialog-actions">
+          <button id="memo-dialog-cancel" type="button" class="btn-secondary">Cancel</button>
+          <button id="memo-dialog-confirm" type="button">Confirm credit memo</button>
+        </div>
+      </dialog>
+
       <section id="visit" class="visit" aria-labelledby="visit-heading">
         <h2 id="visit-heading">Connected Storefront &amp; Production App</h2>
-        <p id="partner-note">Connected storefront on the Open Agentic Web: <a href="https://raw.githack.com/mykemueller1-ctrl/never86-winterhack-agents/open-agentic-web/community-tap/index.html">Community Tap &amp; Pizza (Fort Dodge Menu &amp; Catering)</a>. Operators running 1 to 5 locations can claim their free owner seat at <a href="https://app.never86.app/try">Never86'd Action Shift (app.never86.app/try)</a>.</p>
+        <p id="partner-note">Connected storefront on the Open Agentic Web: <a href="https://mykemueller1-ctrl.github.io/never86-winterhack-agents/community-tap/">Community Tap &amp; Pizza (Fort Dodge Menu &amp; Catering)</a>. Operators running 1 to 5 locations can claim their free owner seat at <a href="https://app.never86.app/try">Never86'd Action Shift (app.never86.app/try)</a>.</p>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">

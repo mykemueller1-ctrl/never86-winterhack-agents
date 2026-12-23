@@ -33,6 +33,13 @@
           <h2 id="menu-heading">Our Fort Dodge Menu</h2>
           <p id="menu-note">Specialty pizzas are 14 inches (Cauliflower Prairie Garden is 12 inches). Prices are in USD with no extra simulated tax or delivery fee in this sandbox.</p>
           <p id="kitchen-note">Prairie Garden uses a certified gluten-free cauliflower crust (contains milk); Fire-Roasted Veggie Marinara is 100% vegan and lactose-free (contains wheat); Smoked Jumbo Wings are gluten-free and dairy-free without the side ranch cup. Shared brick-deck kitchen.</p>
+          <div id="menu-filters" class="filter-bar" role="group" aria-label="Filter menu by dietary preference">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="gluten-free" aria-pressed="false">Gluten-Free</button>
+            <button type="button" class="filter-btn" data-filter="vegan" aria-pressed="false">Vegan</button>
+            <button type="button" class="filter-btn" data-filter="lactose-free" aria-pressed="false">Lactose-Free</button>
+            <button type="button" class="filter-btn" data-filter="vegetarian" aria-pressed="false">Vegetarian</button>
+          </div>
           <div id="menu-items" class="menu-items"></div>
           <noscript>Please enable JavaScript to browse the menu and place a simulated order.</noscript>
         </section>
@@ -73,11 +80,23 @@
         <p>Simulated sandbox ticket only — refreshing this tab clears it.</p>
       </section>
 
+      <dialog id="order-confirm-dialog" class="confirm-dialog" aria-labelledby="order-dialog-title">
+        <h3 id="order-dialog-title">Confirm Simulated Order</h3>
+        <p id="order-dialog-summary"></p>
+        <ul id="order-dialog-items"></ul>
+        <p id="order-dialog-total" style="font-weight:700"></p>
+        <p class="dialog-note">No payment is charged and nothing is sent to Toast POS.</p>
+        <div class="dialog-actions">
+          <button id="order-dialog-cancel" type="button" class="btn-secondary">Cancel</button>
+          <button id="order-dialog-confirm" type="button">Confirm order</button>
+        </div>
+      </dialog>
+
       <section id="visit" class="visit" aria-labelledby="visit-heading">
         <h2 id="visit-heading">Find Us &amp; Connected Kitchen Ops Agent</h2>
         <p id="visit-note">Community Tap &amp; Pizza · Fort Dodge, Iowa · Questions or catering over 60 pizzas: call 515-576-8686.</p>
         <p id="opening-hours">Open Tuesday through Sunday, 11:00 am to 9:30 pm. Closed Mondays.</p>
-        <p id="around-note">Planning a large team or hackathon pizza drop, checking winter-storm oven lead-times, or curious how an independent pizza kitchen protects plate margins against cheese shrinkflation? Our assistant links directly across origins to <a href="https://rawcdn.githack.com/mykemueller1-ctrl/never86-winterhack-agents/91b0fed2a13f094a3e54a9fa8bb11d7ea965bf7e/action-shift/index.html">Never86'd Action Shift Kitchen Ops</a> (and operators can run their own kitchen free at <a href="https://app.never86.app/try">app.never86.app/try</a>).</p>
+        <p id="around-note">Planning a large team or hackathon pizza drop, checking winter-storm oven lead-times, or curious how an independent pizza kitchen protects plate margins against cheese shrinkflation? Our assistant links directly across origins to <a href="https://mykemueller1-ctrl.github.io/never86-winterhack-agents/action-shift/">Never86'd Action Shift Kitchen Ops</a> (and operators can run their own kitchen free at <a href="https://app.never86.app/try">app.never86.app/try</a>).</p>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">

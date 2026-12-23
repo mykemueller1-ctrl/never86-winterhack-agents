@@ -68,6 +68,7 @@ export class App {
   constructor() {
     this.cart = new Map();
     this.version = 0;
+    this.activeFilter = "all";
     this.latestOrder = null;
     this.form = document.querySelector("#checkout-form");
     this.nameField = document.querySelector("#customer-name");
@@ -76,6 +77,8 @@ export class App {
     this.timeField = document.querySelector("#order-time");
     this.cartList = document.querySelector("#cart-items");
     this.confirmation = document.querySelector("#confirmation");
+    this.confirmDialog = document.querySelector("#order-confirm-dialog");
+    this.pendingOrderArgs = null;
   }
 
   static money(cents) {
@@ -133,26 +136,81 @@ export class App {
     if (this.fulfillment) {
       this.fulfillment.addEventListener("change", () => this.updateFulfillment());
     }
+    const filterButtons = Array.from(document.querySelectorAll("#menu-filters .filter-btn"));
+    for (const btn of filterButtons) {
+      btn.addEventListener("click", () => {
+        this.activeFilter = btn.dataset.filter || "all";
+        for (const b of filterButtons) {
+          const isActive = b === btn;
+          b.classList.toggle("active", isActive);
+          b.setAttribute("aria-pressed", String(isActive));
+        }
+        this.renderMenu();
+      });
+    }
     if (this.form) {
       this.form.addEventListener("submit", (e) => {
         e.preventDefault();
-        const res = this.placeOrder({
+        const args = {
           version: this.version,
           customerName: this.nameField.value,
           fulfillment: this.fulfillment.value,
           address: this.address.value,
           orderTime: this.timeField.value,
-        });
-        if (res.ok && this.confirmation) {
-          this.form.reset();
-          this.updateFulfillment();
-          this.confirmation.focus();
+        };
+        const check = this.checkOrder(args);
+        if (!check.ok) {
+          const status = document.querySelector("#cart-status");
+          if (status) status.textContent = check.reason;
+          alert(check.reason);
+          return;
         }
+        if (this.confirmDialog && typeof this.confirmDialog.showModal === "function") {
+          this.pendingOrderArgs = args;
+          document.querySelector("#order-dialog-summary").textContent =
+            `${check.name} · ${check.destination} · Today, ${check.when}`;
+          const ul = document.querySelector("#order-dialog-items");
+          ul.textContent = "";
+          for (const line of check.items) {
+            const li = document.createElement("li");
+            li.textContent = `${line.quantity} × ${line.name} (${line.lineTotal})`;
+            ul.append(li);
+          }
+          document.querySelector("#order-dialog-total").textContent = `Simulated Total: ${check.total}`;
+          this.confirmDialog.showModal();
+          return;
+        }
+        this.completeOrderSubmit(args);
+      });
+    }
+    const cancelBtn = document.querySelector("#order-dialog-cancel");
+    if (cancelBtn && this.confirmDialog) {
+      cancelBtn.addEventListener("click", () => {
+        this.pendingOrderArgs = null;
+        this.confirmDialog.close();
+      });
+    }
+    const confirmBtn = document.querySelector("#order-dialog-confirm");
+    if (confirmBtn && this.confirmDialog) {
+      confirmBtn.addEventListener("click", () => {
+        const args = this.pendingOrderArgs;
+        this.pendingOrderArgs = null;
+        this.confirmDialog.close();
+        if (args) this.completeOrderSubmit(args);
       });
     }
     this.renderMenu();
     this.renderCart();
     this.updateFulfillment();
+  }
+
+  completeOrderSubmit(args) {
+    const res = this.placeOrder(args);
+    if (res.ok && this.confirmation) {
+      this.form.reset();
+      this.updateFulfillment();
+      this.confirmation.focus();
+    }
   }
 
   updateFulfillment() {
@@ -168,7 +226,11 @@ export class App {
     const box = document.querySelector("#menu-items");
     if (!box) return;
     box.textContent = "";
-    for (const item of App.MENU) {
+    const filtered = App.MENU.filter((item) => {
+      if (this.activeFilter === "all") return true;
+      return item.dietary.toLowerCase().includes(this.activeFilter);
+    });
+    for (const item of filtered) {
       const card = document.createElement("div");
       card.className = "menu-card";
       const left = document.createElement("div");

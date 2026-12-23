@@ -71,6 +71,10 @@ export class App {
     this.form = document.querySelector("#audit-form");
     this.preview = document.querySelector("#audit-preview");
     this.memoBox = document.querySelector("#memo-confirmation");
+    this.cateringForm = document.querySelector("#catering-form");
+    this.cateringPreview = document.querySelector("#catering-preview");
+    this.confirmDialog = document.querySelector("#memo-confirm-dialog");
+    this.pendingMemoArgs = null;
   }
 
   static money(cents) {
@@ -194,7 +198,7 @@ export class App {
       tbody.textContent = "";
       for (const p of App.allPlates()) {
         const tr = document.createElement("tr");
-        for (const val of [p.name, p.loadedCost, p.menuPrice, `${p.foodCostPct}% (${p.status})`, p.topDriver]) {
+        for (const val of [p.name, p.loadedCost, p.menuPrice, `${p.foodCostPct}% (${p.status})`, p.targetPrice30Pct, p.targetPrice28Pct, p.topDriver]) {
           const td = document.createElement("td");
           td.textContent = val;
           tr.append(td);
@@ -202,18 +206,73 @@ export class App {
         tbody.append(tr);
       }
     }
+    if (this.cateringForm) {
+      this.cateringForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        this.renderCateringPreview();
+      });
+      this.cateringForm.addEventListener("input", () => this.renderCateringPreview());
+      this.renderCateringPreview();
+    }
     if (this.form) {
       this.form.addEventListener("input", () => this.syncFromForm());
       this.form.addEventListener("submit", (e) => {
         e.preventDefault();
         this.syncFromForm();
-        const res = this.stageMemo({ version: this.version, repName: this.draft.repName });
-        if (res.ok && this.memoBox) {
-          this.memoBox.focus();
+        const args = { version: this.version, repName: this.draft.repName };
+        const check = this.checkMemo(args);
+        if (!check.ok) {
+          if (this.preview) this.preview.textContent = `Cannot stage memo: ${check.reason}`;
+          return;
+        }
+        if (this.confirmDialog && typeof this.confirmDialog.showModal === "function") {
+          this.pendingMemoArgs = args;
+          document.querySelector("#memo-dialog-summary").textContent =
+            `${check.repName} · ${check.audit.itemName} · Potential credit: ${check.audit.potentialShortageCredit}`;
+          document.querySelector("#memo-dialog-note").textContent =
+            `Unit cost: ${check.audit.prevUnitCost} to ${check.audit.currUnitCost} (${check.audit.unitPctChange >= 0 ? "+" : ""}${check.audit.unitPctChange}%) · Shorted cases: ${check.audit.shortedCases}`;
+          this.confirmDialog.showModal();
+          return;
+        }
+        const res = this.stageMemo(args);
+        if (res.ok && this.memoBox) this.memoBox.focus();
+      });
+    }
+    const cancelMemoBtn = document.querySelector("#memo-dialog-cancel");
+    if (cancelMemoBtn && this.confirmDialog) {
+      cancelMemoBtn.addEventListener("click", () => {
+        this.pendingMemoArgs = null;
+        this.confirmDialog.close();
+      });
+    }
+    const confirmMemoBtn = document.querySelector("#memo-dialog-confirm");
+    if (confirmMemoBtn && this.confirmDialog) {
+      confirmMemoBtn.addEventListener("click", () => {
+        const args = this.pendingMemoArgs;
+        this.pendingMemoArgs = null;
+        this.confirmDialog.close();
+        if (args) {
+          const res = this.stageMemo(args);
+          if (res.ok && this.memoBox) this.memoBox.focus();
         }
       });
     }
     this.renderAuditPreview();
+  }
+
+  renderCateringPreview() {
+    if (!this.cateringForm || !this.cateringPreview) return;
+    const totalPizzas = Number(this.cateringForm.elements.totalPizzas.value);
+    const weatherCondition = this.cateringForm.elements.weatherCondition.value;
+    const res = App.estimateCateringPrep({ totalPizzas, weatherCondition });
+    if (!res.ok) {
+      this.cateringPreview.textContent = `Check input: ${res.reason}`;
+      return;
+    }
+    this.cateringPreview.textContent =
+      `${res.totalPizzas} pizzas (${res.weatherCondition.replace("_", " ")}): ${res.ovenCyclesNeeded} oven cycle(s) · ` +
+      `Pickup ready in ${res.estimatedPickupLeadMinutes} min · Delivery ready in ${res.estimatedDeliveryLeadMinutes} min ` +
+      `(weather buffer +${res.weatherBufferMinutes} min). ${res.recommendedCrewNote}`;
   }
 
   syncFromForm() {
