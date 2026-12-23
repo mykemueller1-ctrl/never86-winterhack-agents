@@ -1,4 +1,4 @@
-import { App } from "./script.js";
+import { App } from "./script.js?v=20261223";
 import { ChatFollow } from "./chat-follow.js";
 
 export class AssistantMount {
